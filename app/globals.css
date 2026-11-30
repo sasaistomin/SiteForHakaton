@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Тёмная тема: paper — фон, ink — текст */
+  --color-paper: #09090a;
+  --color-paper-2: #121214;
+  --color-surface: #151517;
+  --color-ink: #f3efe7;
+  --color-ink-soft: #a19c92;
+  --color-line: #2c2b29;
+  --color-amber: #ff9a1f;
+  --color-amber-deep: #d9620f;
+  --color-signal: #2b45e0;
+
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: #000;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber-deep);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  /* Тонкая инженерная сетка на фоне */
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, rgb(243 239 231 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(243 239 231 / 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Тёплое свечение за моделью */
+.warm-glow {
+  background:
+    radial-gradient(closest-side, rgb(255 150 50 / 0.3), rgb(255 120 30 / 0.12) 45%, transparent 75%),
+    radial-gradient(closest-side at 50% 58%, rgb(217 98 15 / 0.22), transparent 60%);
+  filter: blur(40px);
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    scale: 0.94;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+
+/* «+10» над люком при попадании */
+.score-pop {
+  animation: score-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  text-shadow: 0 0 18px rgb(61 255 154 / 0.6);
+}
+.score-pop--bad {
+  text-shadow: 0 0 18px rgb(255 74 58 / 0.7);
+}
+@keyframes score-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1);
+  }
+}
+
+/* Обратный отсчёт */
+.count-pop {
+  animation: count-pop 0.7s ease-out both;
+}
+@keyframes count-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+/* Красная вспышка счёта при штрафе */
+.score-flash-bad {
+  animation: score-flash-bad 0.6s ease-out;
+}
+@keyframes score-flash-bad {
+  0%,
+  30% {
+    color: #ff4a3a;
+    transform: translateX(-4px);
+  }
+  15% {
+    transform: translateX(4px);
+  }
+  100% {
+    color: inherit;
+    transform: none;
+  }
+}

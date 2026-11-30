@@ -1,0 +1,5 @@
+# Исходная CAD-сборка (13 МБ) нужна только для конвертера; на сайте лежит копия в public/downloads
+Hatch_Box_v3_assembly_closed.step
+.next
+node_modules
+*.tsbuildinfo
