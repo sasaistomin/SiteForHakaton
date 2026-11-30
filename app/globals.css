@@ -83,7 +83,8 @@ html.lenis body {
   background:
     radial-gradient(closest-side, rgb(255 150 50 / 0.3), rgb(255 120 30 / 0.12) 45%, transparent 75%),
     radial-gradient(closest-side at 50% 58%, rgb(217 98 15 / 0.22), transparent 60%);
-  filter: blur(40px);
+  /* Без filter: blur — градиенты и так мягкие, а размытие слоя ~95vmax стоит дорого */
+  will-change: transform, opacity;
   animation: glow-breathe 9s ease-in-out infinite;
 }
 @keyframes glow-breathe {

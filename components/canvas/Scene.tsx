@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, PerformanceMonitor, Preload } from '@react-three/drei';
 import * as THREE from 'three';
@@ -22,6 +22,7 @@ type Props = {
  * Базовая 3D-сцена: HDR-окружение (студийные лайтформеры рендерятся в float-cubemap
  * прямо в браузере — без внешних .hdr-запросов), мягкие тени, ambient + key/rim свет,
  * адаптивный FOV и динамическое снижение DPR при просадке FPS.
+ * Рендер ставится на паузу, когда холст уходит за пределы экрана.
  */
 export function Scene({
   children,
@@ -31,11 +32,25 @@ export function Scene({
   className,
   shadows = true,
 }: Props) {
-  const [dpr, setDpr] = useState(1.5);
+  // DPR не выше реального у экрана (иначе на 1x-мониторах рисуем в 2–4 раза больше пикселей) и не выше 2
+  const [maxDpr] = useState(() => (typeof window === 'undefined' ? 1 : Math.min(window.devicePixelRatio || 1, 2)));
+  const [dpr, setDpr] = useState(() => Math.min(maxDpr, 1.5));
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <Canvas
+      ref={canvasRef}
       className={className}
+      frameloop={visible ? 'always' : 'never'}
       shadows={shadows ? 'soft' : false}
       dpr={dpr}
       camera={{ position: cameraPosition, fov, near: 0.1, far: 60 }}
@@ -46,7 +61,7 @@ export function Scene({
         camera.lookAt(0, 0, 0);
       }}
     >
-      <PerformanceMonitor onIncline={() => setDpr(2)} onDecline={() => setDpr(1)} flipflops={3} />
+      <PerformanceMonitor onIncline={() => setDpr(maxDpr)} onDecline={() => setDpr(1)} flipflops={3} />
       <AdaptiveCamera fov={fov} />
 
       <ambientLight intensity={0.45} />
@@ -54,7 +69,7 @@ export function Scene({
         position={[3.5, 6, 3]}
         intensity={1.6}
         castShadow={shadows}
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.02}
         shadow-radius={6}
@@ -81,7 +96,7 @@ export function Scene({
       </Suspense>
 
       {floorY !== null && (
-        <ContactShadows position={[0, floorY, 0]} opacity={0.7} scale={7} blur={2.6} far={2.5} resolution={512} color="#000000" />
+        <ContactShadows position={[0, floorY, 0]} opacity={0.7} scale={7} blur={2.6} far={2.5} resolution={256} color="#000000" />
       )}
     </Canvas>
   );

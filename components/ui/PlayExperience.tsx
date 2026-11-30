@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { Play, RotateCcw, Trophy, Undo2 } from 'lucide-react';
 import { PENALTY_RED, POINTS_GREEN, useFlipTapGame } from '@/hooks/useFlipTapGame';
+import { preloadModel } from '@/lib/preloadModel';
 
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
 const PlayProduct = dynamic(() => import('@/components/canvas/PlayProduct').then((m) => m.PlayProduct), { ssr: false });
@@ -12,6 +13,7 @@ const PlayProduct = dynamic(() => import('@/components/canvas/PlayProduct').then
 type Pose = 'front' | 'flipping' | 'top' | 'returning';
 
 export function PlayExperience() {
+  preloadModel();
   const [pose, setPose] = useState<Pose>('front');
   const game = useFlipTapGame();
   const { phase, start: startRound, stop } = game;

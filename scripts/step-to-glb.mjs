@@ -16,7 +16,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { dedup, weld, meshopt, prune } from '@gltf-transform/functions';
+import { dedup, weld, join, meshopt, prune } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 
 const require = createRequire(import.meta.url);
@@ -171,7 +171,8 @@ console.log(`  групп: ${groupNodes.size} (${[...groupNodes.keys()].join(', 
 
 // ---- 4. Оптимизация и запись ----
 await MeshoptEncoder.ready;
-await doc.transform(dedup(), weld(), prune(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+// join: сливает примитивы одной детали с общим материалом (656 → 157 draw call'ов), имена узлов сохраняются
+await doc.transform(dedup(), weld(), join({ keepMeshes: true, keepNamed: true }), prune(), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
 await io.write(OUTPUT, doc);

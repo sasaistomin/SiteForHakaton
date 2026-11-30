@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useId, useMemo, useState, type FormEvent } from 'react';
 import { Check, Minus, Plus, ShieldCheck, Truck, Wrench } from 'lucide-react';
 import { PRODUCT, SPECS } from '@/lib/content';
+import { preloadModel } from '@/lib/preloadModel';
 
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
 const ConfiguratorProduct = dynamic(
@@ -33,6 +34,7 @@ const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₴`;
 type Status = 'idle' | 'sending' | 'done';
 
 export function Configurator() {
+  preloadModel();
   const [shell, setShell] = useState(SHELLS[0]);
   const [accent, setAccent] = useState(ACCENTS[0]);
   const [edition, setEdition] = useState(EDITIONS[0]);

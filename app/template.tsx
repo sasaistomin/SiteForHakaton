@@ -9,8 +9,8 @@ export default function Template({ children }: { children: ReactNode }) {
   useGSAP(() => {
     gsap.fromTo(
       ref.current,
-      { autoAlpha: 0, y: 16, filter: 'blur(6px)' },
-      { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out', clearProps: 'transform,filter' },
+      { autoAlpha: 0, y: 16 },
+      { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', clearProps: 'transform' },
     );
   });
   return <div ref={ref}>{children}</div>;

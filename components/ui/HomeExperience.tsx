@@ -7,6 +7,7 @@ import { FEATURES, PRODUCT } from '@/lib/content';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { useIsMobile } from '@/hooks/useMediaQuery';
+import { preloadModel } from '@/lib/preloadModel';
 import { FeatureCard } from './FeatureCard';
 
 // 3D-слой грузится только на клиенте
@@ -16,6 +17,7 @@ const RotatingProduct = dynamic(() => import('@/components/canvas/RotatingProduc
 });
 
 export function HomeExperience({ modelPath }: { modelPath?: string }) {
+  preloadModel(modelPath);
   const container = useRef<HTMLElement>(null);
   const hero = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);

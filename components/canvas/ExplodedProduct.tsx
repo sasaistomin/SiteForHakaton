@@ -32,6 +32,8 @@ export function ExplodedProduct({ progress, modelPath = MODEL_PATH, compact = fa
   const camera = useThree((s) => s.camera);
   const markers = useRef<(HTMLDivElement | null)[]>([]);
   const anchors = useRef<(THREE.Group | null)[]>([]);
+  // Последнее состояние меток — пишем в DOM только при изменении, а не каждый кадр
+  const markerState = useRef<string[]>([]);
 
   // Детали внутри модулей люков, упорядоченные по высоте — для послойного разлёта
   const subParts = useMemo(() => {
@@ -101,8 +103,12 @@ export function ExplodedProduct({ progress, modelPath = MODEL_PATH, compact = fa
       if (el) {
         const finished = p > stages[stages.length - 1].window[1];
         const active = finished || (p >= a && p < b + 0.02);
-        el.style.opacity = active ? '1' : p > b ? '0.35' : '0';
-        el.style.transform = `scale(${active ? 1 : 0.8})`;
+        const opacity = active ? '1' : p > b ? '0.35' : '0';
+        if (markerState.current[i] !== opacity) {
+          markerState.current[i] = opacity;
+          el.style.opacity = opacity;
+          el.style.transform = `scale(${active ? 1 : 0.8})`;
+        }
       }
     });
 

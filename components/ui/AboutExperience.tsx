@@ -7,6 +7,7 @@ import { EXPLODE_OUTRO, stageWindow } from '@/lib/explode';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { useIsMobile } from '@/hooks/useMediaQuery';
+import { preloadModel } from '@/lib/preloadModel';
 
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
 const ExplodedProduct = dynamic(() => import('@/components/canvas/ExplodedProduct').then((m) => m.ExplodedProduct), {
@@ -15,6 +16,7 @@ const ExplodedProduct = dynamic(() => import('@/components/canvas/ExplodedProduc
 
 /** Длина таймлайна GSAP = 1, поэтому окна этапов совпадают с прогрессом в 3D-слое. */
 export function AboutExperience({ modelPath }: { modelPath?: string }) {
+  preloadModel(modelPath);
   const container = useRef<HTMLElement>(null);
   const intro = useRef<HTMLDivElement>(null);
   const outro = useRef<HTMLDivElement>(null);
@@ -79,8 +81,8 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
           <article
             key={s.id}
             ref={(el) => void (callouts.current[i] = el)}
-            className={`invisible absolute inset-x-4 bottom-5 rounded-2xl border border-ink/10 bg-paper/90 p-5 backdrop-blur-md
-              md:inset-x-auto md:bottom-auto md:top-1/2 md:w-[340px] md:-translate-y-1/2 md:bg-paper/75 md:p-6
+            className={`invisible absolute inset-x-4 bottom-5 rounded-2xl border border-ink/10 bg-paper/92 p-5
+              md:inset-x-auto md:bottom-auto md:top-1/2 md:w-[340px] md:-translate-y-1/2 md:bg-paper/85 md:p-6
               ${i % 2 === 0 ? 'md:left-8 lg:left-14' : 'md:right-8 lg:right-14'}`}
           >
             <div className="flex items-center gap-3">
@@ -103,7 +105,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
 
         <div
           ref={outro}
-          className="invisible absolute inset-x-4 bottom-5 rounded-2xl border border-amber/30 bg-surface/90 p-5 text-ink backdrop-blur-md md:inset-x-auto md:bottom-auto md:top-1/2 md:right-8 md:w-[300px] md:-translate-y-1/2 md:p-6 lg:right-14"
+          className="invisible absolute inset-x-4 bottom-5 rounded-2xl border border-amber/30 bg-surface/95 p-5 text-ink md:inset-x-auto md:bottom-auto md:top-1/2 md:right-8 md:w-[300px] md:-translate-y-1/2 md:p-6 lg:right-14"
         >
           <p className="label text-amber">Полная разборка</p>
           <p className="mt-3 font-display text-2xl leading-tight font-semibold">13 узлов · 157 деталей · 0 клея</p>
