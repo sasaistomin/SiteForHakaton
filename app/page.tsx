@@ -30,7 +30,7 @@ export default function HomePage() {
                 href="/buy"
                 className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 transition-colors hover:border-ink"
               >
-                Купить · {PRODUCT.price.toLocaleString('ru-RU')} ₽
+                Купить · {PRODUCT.price.toLocaleString('ru-RU')} ₴
               </Link>
             </div>
           </div>

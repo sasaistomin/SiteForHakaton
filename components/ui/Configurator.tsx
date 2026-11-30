@@ -28,7 +28,7 @@ const EDITIONS = [
   { id: 'kit', name: 'DIY-кит', note: 'Все детали + электроника, сборка ~3 ч', price: 8400, icon: Wrench },
 ];
 const MAX_QTY = 10;
-const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₽`;
+const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₴`;
 
 type Status = 'idle' | 'sending' | 'done';
 
@@ -198,7 +198,7 @@ export function Configurator() {
                 <dt className="flex items-center gap-2 text-ink-soft">
                   <Truck size={14} /> Доставка {qty >= 2 && <span className="text-amber-deep">· бесплатно от 2 шт.</span>}
                 </dt>
-                <dd className="font-mono">{shipping ? rub(shipping) : '0 ₽'}</dd>
+                <dd className="font-mono">{shipping ? rub(shipping) : '0 ₴'}</dd>
               </div>
               <div className="flex items-baseline justify-between pt-2">
                 <dt className="font-medium">Итого</dt>
