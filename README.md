@@ -35,7 +35,6 @@ scripts/             step-to-glb.mjs — конвертер CAD → GLB
   используются в `EXPLODE_STAGES` (`lib/content.ts`).
 
 ## Что заменить перед релизом
-- `LINKS.github` в `lib/content.ts` — сейчас заглушка.
 - Цены, характеристики, распиновка и лицензии — проверить тексты.
 
 ## Заказы

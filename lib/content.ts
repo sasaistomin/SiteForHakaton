@@ -151,6 +151,6 @@ export const SPECS: [string, string][] = [
 ];
 
 export const LINKS = {
-  github: 'https://github.com/',
+  github: 'https://github.com/sasaistomin/SiteForHakaton',
   docs: '#docs',
 };
