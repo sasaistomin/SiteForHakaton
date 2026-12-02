@@ -2,13 +2,13 @@
 
 import dynamic from 'next/dynamic';
 import { useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
 import { FEATURES, PRODUCT } from '@/lib/content';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { useIsMobile } from '@/hooks/useMediaQuery';
 import { preloadModel } from '@/lib/preloadModel';
 import { FeatureCard } from './FeatureCard';
+import { WarmGlow } from './WarmGlow';
 
 // 3D-слой грузится только на клиенте
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
@@ -69,6 +69,7 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
   return (
     <section ref={container} className="relative h-[700vh]" aria-label="Обзор продукта">
       <div className="sticky top-0 h-svh overflow-hidden">
+        <WarmGlow />
         <div className="grid-paper absolute inset-0" aria-hidden />
         <div
           className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display text-[17vw] leading-none font-bold tracking-tighter text-ink/[0.04] select-none"
@@ -97,8 +98,8 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
             </div>
             <div className="max-w-sm">
               <p className="text-ink-soft">{PRODUCT.description}</p>
-              <p className="label mt-5 flex items-center gap-2 text-ink">
-                <ArrowDown size={14} className="animate-bounce" /> Листайте, чтобы покрутить
+              <p className="label mt-5 text-ink">
+                Листайте, чтобы покрутить
               </p>
             </div>
           </div>

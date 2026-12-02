@@ -36,14 +36,20 @@ scripts/             step-to-glb.mjs — конвертер CAD → GLB
 
 ## Что заменить перед релизом
 - `LINKS.github` в `lib/content.ts` — сейчас заглушка.
-- Отправка формы в `components/ui/Configurator.tsx` (`TODO`) — сейчас имитация.
 - Цены, характеристики, распиновка и лицензии — проверить тексты.
+
+## Заказы
+Форма на `/buy` отправляет заказ в `/api/orders`; цену сервер считает сам (`lib/order.ts`).
+
+- **Локально:** заказы лежат в `.data/orders.json`.
+- **Vercel:** Storage → подключить Upstash Redis (`KV_REST_API_URL` и `KV_REST_API_TOKEN` добавятся сами), затем redeploy.
+  Заказы — в хеше `fliptap:orders`. Без Redis форма вернёт ошибку.
 
 ## Деплой на Vercel
 
 Проект готов к деплою без настроек: `vercel.json` (Next.js, `npm ci`), `.vercelignore`
 (исходный STEP в корне не загружается), `engines.node >= 20.9`, `metadataBase`
-берётся из системной переменной `VERCEL_PROJECT_PRODUCTION_URL`. Переменные окружения не нужны.
+берётся из системной переменной `VERCEL_PROJECT_PRODUCTION_URL`. Для приёма заказов нужен Redis — см. «Заказы».
 
 **Через GitHub (рекомендуется):**
 ```bash

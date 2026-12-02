@@ -2,9 +2,9 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
-import { Play, RotateCcw, Trophy, Undo2 } from 'lucide-react';
 import { PENALTY_RED, POINTS_GREEN, useFlipTapGame } from '@/hooks/useFlipTapGame';
 import { preloadModel } from '@/lib/preloadModel';
+import { WarmGlow } from './WarmGlow';
 
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
 const PlayProduct = dynamic(() => import('@/components/canvas/PlayProduct').then((m) => m.PlayProduct), { ssr: false });
@@ -61,6 +61,7 @@ export function PlayExperience() {
 
   return (
     <section className="relative h-svh overflow-hidden select-none" aria-label="Игра FlipTap">
+      <WarmGlow />
       <div className="grid-paper absolute inset-0" aria-hidden />
 
       <div className="absolute inset-0">
@@ -85,10 +86,6 @@ export function PlayExperience() {
           <h1 className="mt-3 font-display text-[clamp(1.6rem,3.6vw,3rem)] leading-tight font-semibold">
             {pose === 'flipping' ? 'Открываем поле…' : 'Готовы? Нажмите START на корпусе.'}
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm text-ink-soft">
-            Люки открываются случайно, кнопка внутри светится зелёным или красным. 30 секунд.
-          </p>
-          <Legend className="mt-4 justify-center" />
         </div>
       )}
 
@@ -139,20 +136,20 @@ export function PlayExperience() {
 
       {/* Итоги */}
       {pose === 'top' && phase === 'over' && (
-        <div className="absolute inset-0 grid place-items-center bg-paper/50 px-5 backdrop-blur-sm" role="dialog" aria-label="Результат">
-          <div className="w-full max-w-sm rounded-3xl border border-amber/30 bg-surface/95 p-7 text-center shadow-2xl">
+        <div className="absolute inset-0 grid place-items-center bg-paper/85 px-5" role="dialog" aria-label="Результат">
+          <div className="w-full max-w-sm rounded-3xl border border-amber/30 bg-surface p-7 text-center">
             <p className="label text-amber">{newRecord ? 'Новый рекорд!' : 'Раунд окончен'}</p>
             <p className="mt-3 font-display text-6xl font-bold tabular-nums">{game.score}</p>
             <p className="mt-1 text-sm text-ink-soft">очков</p>
-            <dl className="mt-6 grid grid-cols-3 gap-2 text-center">
+            <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
               {[
                 ['Зелёных', game.hits],
                 ['Красных', game.wrong],
                 ['Упущено', game.misses],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-xl bg-ink/5 py-3">
-                  <dt className="label text-[10px] text-ink-soft">{k}</dt>
-                  <dd className="mt-1 font-display text-lg tabular-nums">{v}</dd>
+                <div key={k} className="flex items-baseline justify-between py-2.5">
+                  <dt className="text-sm text-ink-soft">{k}</dt>
+                  <dd className="font-display text-lg tabular-nums">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -160,8 +157,8 @@ export function PlayExperience() {
               <span>
                 Точность: <span className="text-ink tabular-nums">{accuracy}%</span>
               </span>
-              <span className="flex items-center gap-1.5">
-                <Trophy size={14} className="text-amber" /> Рекорд: <span className="text-ink tabular-nums">{game.best}</span>
+              <span>
+                Рекорд: <span className="text-ink tabular-nums">{game.best}</span>
               </span>
             </p>
             <div className="mt-6 flex flex-col gap-2">
@@ -171,14 +168,14 @@ export function PlayExperience() {
                 autoFocus
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-amber py-3 font-medium text-black transition-colors hover:bg-amber-deep"
               >
-                <RotateCcw size={16} /> Ещё раз
+                Ещё раз
               </button>
               <button
                 type="button"
                 onClick={goBack}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm transition-colors hover:border-ink"
               >
-                <Undo2 size={16} /> Перевернуть обратно
+                Перевернуть обратно
               </button>
             </div>
           </div>
@@ -188,13 +185,19 @@ export function PlayExperience() {
       {/* Нижняя строка */}
       <div className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 px-5" aria-live="polite">
         {pose === 'front' && (
-          <button
-            type="button"
-            onClick={pressStart}
-            className="label inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-ink-soft transition-colors hover:border-amber hover:text-amber"
-          >
-            <Play size={12} /> или нажмите здесь / Enter
-          </button>
+          <>
+            <p className="max-w-2xl text-center text-sm text-ink-soft">
+              Люки открываются случайно, кнопка внутри светится зелёным или красным. 30 секунд.
+            </p>
+            <Legend />
+            <button
+              type="button"
+              onClick={pressStart}
+              className="label rounded-full border border-ink/15 px-4 py-2 text-ink-soft transition-colors hover:border-amber hover:text-amber"
+            >
+              Или нажмите здесь / Enter
+            </button>
+          </>
         )}
         {phase === 'playing' && (
           <>
@@ -208,14 +211,14 @@ export function PlayExperience() {
 }
 
 /** Легенда: зелёный — жми, красный — не жми */
-function Legend({ className = '' }: { className?: string }) {
+function Legend() {
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className="flex flex-wrap items-center gap-2">
       <span className="inline-flex items-center gap-2 rounded-full border border-[#19ff6a]/40 bg-[#19ff6a]/10 px-3 py-1 text-sm">
-        <span className="size-2.5 rounded-full bg-[#19ff6a] shadow-[0_0_10px_#19ff6a]" /> Жми · +{POINTS_GREEN}
+        <span className="size-2.5 rounded-full bg-[#19ff6a]" /> Жми · +{POINTS_GREEN}
       </span>
       <span className="inline-flex items-center gap-2 rounded-full border border-[#ff1e1e]/40 bg-[#ff1e1e]/10 px-3 py-1 text-sm">
-        <span className="size-2.5 rounded-full bg-[#ff1e1e] shadow-[0_0_10px_#ff1e1e]" /> Не жми · −{PENALTY_RED}
+        <span className="size-2.5 rounded-full bg-[#ff1e1e]" /> Не жми · −{PENALTY_RED}
       </span>
     </div>
   );

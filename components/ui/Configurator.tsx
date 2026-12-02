@@ -2,34 +2,16 @@
 
 import dynamic from 'next/dynamic';
 import { useId, useMemo, useState, type FormEvent } from 'react';
-import { Check, Minus, Plus, ShieldCheck, Truck, Wrench } from 'lucide-react';
 import { PRODUCT, SPECS } from '@/lib/content';
+import { ACCENTS, CONTACT_LIMITS, EDITIONS, MAX_QTY, SHELLS, formatPrice, parseContact, shippingFor } from '@/lib/order';
 import { preloadModel } from '@/lib/preloadModel';
+import { MinusIcon, PlusIcon } from './icons';
 
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
 const ConfiguratorProduct = dynamic(
   () => import('@/components/canvas/ConfiguratorProduct').then((m) => m.ConfiguratorProduct),
   { ssr: false },
 );
-
-const SHELLS = [
-  { id: 'graphite', name: 'Графит', hex: '#1b1c20' },
-  { id: 'bone', name: 'Кость', hex: '#d8d2c4' },
-  { id: 'signal', name: 'Сигнальный синий', hex: '#2b45e0' },
-  { id: 'olive', name: 'Олива', hex: '#4d5a3a' },
-];
-const ACCENTS = [
-  { id: 'amber', name: 'Янтарь', hex: '#ffbf6b' },
-  { id: 'red', name: 'Красный', hex: '#e0442b' },
-  { id: 'mint', name: 'Мята', hex: '#7fe0b8' },
-  { id: 'white', name: 'Белый', hex: '#f4f2ec' },
-];
-const EDITIONS = [
-  { id: 'assembled', name: 'Собранный', note: 'Готов к игре из коробки', price: PRODUCT.price, icon: ShieldCheck },
-  { id: 'kit', name: 'DIY-кит', note: 'Все детали + электроника, сборка ~3 ч', price: 8400, icon: Wrench },
-];
-const MAX_QTY = 10;
-const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₴`;
 
 type Status = 'idle' | 'sending' | 'done';
 
@@ -41,25 +23,36 @@ export function Configurator() {
   const [qty, setQty] = useState(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>('idle');
+  const [formError, setFormError] = useState('');
   const formId = useId();
 
-  const shipping = qty >= 2 ? 0 : 590;
+  const shipping = shippingFor(qty);
   const total = useMemo(() => edition.price * qty + shipping, [edition, qty, shipping]);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const next: Record<string, string> = {};
-    if (String(data.get('name') ?? '').trim().length < 2) next.name = 'Укажите имя';
-    if (!/^\S+@\S+\.\S+$/.test(String(data.get('email') ?? ''))) next.email = 'Нужен корректный email';
-    if (String(data.get('phone') ?? '').replace(/\D/g, '').length < 10) next.phone = 'Минимум 10 цифр';
-    if (String(data.get('city') ?? '').trim().length < 2) next.city = 'Укажите город';
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const { contact, errors: next } = parseContact(data);
     setErrors(next);
+    setFormError('');
     if (Object.keys(next).length) return;
 
-    // TODO: подключить платёжный шлюз / API заказов
     setStatus('sending');
-    setTimeout(() => setStatus('done'), 900);
+    try {
+      // Цену не отправляем: сервер считает её сам по каталогу
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...contact, website: data.website, edition: edition.id, shell: shell.id, accent: accent.id, qty }),
+      });
+      if (res.ok) return setStatus('done');
+      const body = await res.json();
+      setErrors(body.errors ?? {});
+      setFormError(body.error);
+    } catch {
+      setFormError('Не удалось отправить заказ. Проверьте интернет и попробуйте ещё раз.');
+    }
+    setStatus('idle');
   }
 
   return (
@@ -97,7 +90,6 @@ export function Configurator() {
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {EDITIONS.map((ed) => {
               const active = ed.id === edition.id;
-              const Icon = ed.icon;
               return (
                 <button
                   key={ed.id}
@@ -108,11 +100,10 @@ export function Configurator() {
                     active ? 'border-ink bg-ink text-paper' : 'border-ink/15 hover:border-ink/40'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <Icon size={18} />
-                    <span className="font-mono text-sm">{rub(ed.price)}</span>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="font-medium">{ed.name}</p>
+                    <span className="font-mono text-sm">{formatPrice(ed.price)}</span>
                   </div>
-                  <p className="mt-4 font-medium">{ed.name}</p>
                   <p className={`mt-1 text-sm ${active ? 'text-paper/65' : 'text-ink-soft'}`}>{ed.note}</p>
                 </button>
               );
@@ -133,7 +124,7 @@ export function Configurator() {
               className="grid size-9 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
               aria-label="Уменьшить"
             >
-              <Minus size={16} />
+              <MinusIcon size={16} />
             </button>
             <output className="w-10 text-center font-mono text-lg tabular-nums" aria-live="polite">
               {qty}
@@ -145,14 +136,14 @@ export function Configurator() {
               className="grid size-9 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
               aria-label="Увеличить"
             >
-              <Plus size={16} />
+              <PlusIcon size={16} />
             </button>
           </div>
         </div>
 
         <details className="group mt-4 rounded-2xl border border-ink/15 p-4">
           <summary className="label flex cursor-pointer list-none items-center justify-between text-ink-soft">
-            Характеристики <Plus size={14} className="transition-transform group-open:rotate-45" />
+            Характеристики <PlusIcon size={14} className="transition-transform group-open:rotate-45" />
           </summary>
           <dl className="mt-4 divide-y divide-ink/10 text-sm">
             {SPECS.map(([k, v]) => (
@@ -166,26 +157,23 @@ export function Configurator() {
 
         {status === 'done' ? (
           <div className="mt-8 rounded-2xl border border-amber/30 bg-surface p-6 text-ink" role="status">
-            <div className="grid size-10 place-items-center rounded-full bg-amber text-black">
-              <Check size={20} />
-            </div>
-            <p className="mt-4 font-display text-2xl">Заказ оформлен</p>
+            <p className="font-display text-2xl">Заказ оформлен</p>
             <p className="mt-2 text-ink-soft">
-              {qty} × {edition.name}, {shell.name} / {accent.name}. На сумму {rub(total)}. Мы пришлём подтверждение на почту.
+              {qty} × {edition.name}, {shell.name} / {accent.name}. На сумму {formatPrice(total)}. Мы свяжемся с вами для подтверждения.
             </p>
             <button type="button" onClick={() => setStatus('idle')} className="label mt-6 underline underline-offset-4">
               Оформить ещё один
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate className="mt-8 rounded-2xl border border-ink/15 p-5 md:p-6" aria-labelledby={`${formId}-t`}>
+          <form method="post" onSubmit={onSubmit} noValidate className="mt-8 rounded-2xl border border-ink/15 p-5 md:p-6" aria-labelledby={`${formId}-t`}>
             <h2 id={`${formId}-t`} className="font-display text-xl">
               Доставка и контакты
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field id={`${formId}-name`} name="name" label="Имя" autoComplete="name" error={errors.name} />
-              <Field id={`${formId}-phone`} name="phone" label="Телефон" type="tel" autoComplete="tel" error={errors.phone} />
-              <Field id={`${formId}-email`} name="email" label="Email" type="email" autoComplete="email" error={errors.email} className="sm:col-span-2" />
+              <Field id={`${formId}-phone`} name="phone" label="Телефон" type="tel" maxLength={CONTACT_LIMITS.phone} autoComplete="tel" error={errors.phone} />
+              <Field id={`${formId}-email`} name="email" label="Email" type="email" maxLength={CONTACT_LIMITS.email} autoComplete="email" error={errors.email} className="sm:col-span-2" />
               <Field id={`${formId}-city`} name="city" label="Город" autoComplete="address-level2" error={errors.city} className="sm:col-span-2" />
             </div>
 
@@ -194,26 +182,35 @@ export function Configurator() {
                 <dt className="text-ink-soft">
                   {edition.name} × {qty}
                 </dt>
-                <dd className="font-mono">{rub(edition.price * qty)}</dd>
+                <dd className="font-mono">{formatPrice(edition.price * qty)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="flex items-center gap-2 text-ink-soft">
-                  <Truck size={14} /> Доставка {qty >= 2 && <span className="text-amber-deep">· бесплатно от 2 шт.</span>}
+                <dt className="text-ink-soft">
+                  Доставка {qty >= 2 && <span className="text-amber-deep">· бесплатно от 2 шт.</span>}
                 </dt>
-                <dd className="font-mono">{shipping ? rub(shipping) : '0 ₴'}</dd>
+                <dd className="font-mono">{shipping ? formatPrice(shipping) : '0 ₴'}</dd>
               </div>
               <div className="flex items-baseline justify-between pt-2">
                 <dt className="font-medium">Итого</dt>
-                <dd className="font-display text-2xl tabular-nums">{rub(total)}</dd>
+                <dd className="font-display text-2xl tabular-nums">{formatPrice(total)}</dd>
               </div>
             </dl>
+
+            {/* Ловушка для ботов: людям не видна */}
+            <div className="hidden" aria-hidden>
+              <input name="website" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            <p role="alert" className="mt-4 text-sm text-amber empty:hidden">
+              {formError}
+            </p>
 
             <button
               type="submit"
               disabled={status === 'sending'}
               className="mt-6 w-full rounded-full bg-amber py-4 font-medium text-black transition-colors hover:bg-amber-deep disabled:opacity-60"
             >
-              {status === 'sending' ? 'Отправляем…' : `Оформить предзаказ · ${rub(total)}`}
+              {status === 'sending' ? 'Отправляем…' : `Оформить предзаказ · ${formatPrice(total)}`}
             </button>
             <p className="mt-3 text-center text-xs text-ink-soft">Оплата после подтверждения. Отправка партиями раз в 2 недели.</p>
           </form>
@@ -258,9 +255,10 @@ type FieldProps = {
   autoComplete?: string;
   error?: string;
   className?: string;
+  maxLength?: number;
 };
 
-function Field({ id, name, label, type = 'text', autoComplete, error, className = '' }: FieldProps) {
+function Field({ id, name, label, type = 'text', autoComplete, error, className = '', maxLength = 100 }: FieldProps) {
   return (
     <div className={className}>
       <label htmlFor={id} className="label text-ink-soft">
@@ -271,6 +269,7 @@ function Field({ id, name, label, type = 'text', autoComplete, error, className 
         name={name}
         type={type}
         autoComplete={autoComplete}
+        maxLength={maxLength}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-err` : undefined}
         className={`mt-2 w-full rounded-xl border bg-paper px-4 py-3 outline-none transition-colors focus:border-ink ${

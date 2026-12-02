@@ -26,7 +26,7 @@ export default function AboutPage() {
             <p className="label text-amber-deep">Спецификация</p>
             <h2 className="mt-4 font-display text-4xl leading-tight font-semibold">Ведомость покупных изделий</h2>
             <p className="mt-5 max-w-sm text-ink-soft">
-              Всё, кроме печатных деталей, покупается в любом магазине электроники. Полный BOM — в репозитории.
+              Всё, кроме печатных деталей, покупается в любом магазине электроники. Полный BOM лежит в репозитории.
             </p>
           </div>
           <dl className="divide-y divide-ink/10 border-y border-ink/10">

@@ -234,10 +234,10 @@ export function PlayProduct({
         <group position={rig.startCenter}>
           <Html center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
             <div
-              className={`flex translate-x-[88px] items-center gap-2 transition-opacity duration-300 ${awaitingStart ? 'opacity-100' : 'opacity-0'}`}
+              className={`flex translate-x-[88px] items-center gap-2 transition-opacity max-md:hidden duration-300 ${awaitingStart ? 'opacity-100' : 'opacity-0'}`}
             >
               <span className="block h-px w-8 bg-amber" />
-              <span className="label whitespace-nowrap rounded-full border border-amber/50 bg-paper/80 px-3 py-1.5 text-amber backdrop-blur">
+              <span className="label whitespace-nowrap rounded-full border border-amber/50 bg-paper px-3 py-1.5 text-amber">
                 Нажмите START
               </span>
             </div>
@@ -249,7 +249,7 @@ export function PlayProduct({
             <Html center zIndexRange={[11, 0]} style={{ pointerEvents: 'none' }}>
               <span
                 key={lastEvent.id}
-                className={`score-pop block font-display text-2xl font-bold ${lastEvent.points < 0 ? 'score-pop--bad text-[#ff4a3a]' : 'text-[#3dff9a]'}`}
+                className={`score-pop block font-display text-2xl font-bold ${lastEvent.points < 0 ? 'text-[#ff4a3a]' : 'text-[#3dff9a]'}`}
               >
                 {lastEvent.points > 0 ? '+' : '−'}
                 {Math.abs(lastEvent.points)}

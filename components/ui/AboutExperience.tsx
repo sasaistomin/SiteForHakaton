@@ -8,6 +8,7 @@ import { gsap, useGSAP } from '@/lib/gsap';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { useIsMobile } from '@/hooks/useMediaQuery';
 import { preloadModel } from '@/lib/preloadModel';
+import { WarmGlow } from './WarmGlow';
 
 const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
 const ExplodedProduct = dynamic(() => import('@/components/canvas/ExplodedProduct').then((m) => m.ExplodedProduct), {
@@ -57,6 +58,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
   return (
     <section ref={container} className="relative h-[900vh]" aria-label="Взрыв-схема">
       <div className="sticky top-0 h-svh overflow-hidden">
+        <WarmGlow />
         <div className="grid-paper absolute inset-0" aria-hidden />
 
         <div className="pointer-events-none absolute inset-0 max-md:bottom-[30%]">
@@ -72,7 +74,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
               Игровая коробка, которую можно разобрать до винтика
             </h1>
             <p className="mt-5 max-w-xl text-ink-soft">
-              Шесть модулей, мозг на Arduino, автономное питание. Прокрутите вниз — и FlipTap разложится на узлы.
+              Шесть модулей, мозг на Arduino, автономное питание. Прокрутите вниз, и FlipTap разложится на узлы.
             </p>
           </div>
         </div>
@@ -81,8 +83,8 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
           <article
             key={s.id}
             ref={(el) => void (callouts.current[i] = el)}
-            className={`invisible absolute inset-x-4 bottom-5 rounded-2xl border border-ink/10 bg-paper/92 p-5
-              md:inset-x-auto md:bottom-auto md:top-1/2 md:w-[340px] md:-translate-y-1/2 md:bg-paper/85 md:p-6
+            className={`invisible absolute inset-x-4 bottom-5 rounded-2xl border border-ink/10 bg-paper p-5
+              md:inset-x-auto md:bottom-auto md:top-1/2 md:w-[340px] md:-translate-y-1/2 md:p-6
               ${i % 2 === 0 ? 'md:left-8 lg:left-14' : 'md:right-8 lg:right-14'}`}
           >
             <div className="flex items-center gap-3">
@@ -105,7 +107,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
 
         <div
           ref={outro}
-          className="invisible absolute inset-x-4 bottom-5 rounded-2xl border border-amber/30 bg-surface/95 p-5 text-ink md:inset-x-auto md:bottom-auto md:top-1/2 md:right-8 md:w-[300px] md:-translate-y-1/2 md:p-6 lg:right-14"
+          className="invisible absolute inset-x-4 bottom-5 rounded-2xl border border-amber/30 bg-surface p-5 text-ink md:inset-x-auto md:bottom-auto md:top-1/2 md:right-8 md:w-[300px] md:-translate-y-1/2 md:p-6 lg:right-14"
         >
           <p className="label text-amber">Полная разборка</p>
           <p className="mt-3 font-display text-2xl leading-tight font-semibold">13 узлов · 157 деталей · 0 клея</p>

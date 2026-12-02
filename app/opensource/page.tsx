@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Box, BookOpen, Cpu, Download, FileCode2, GitFork, Code2 as Github, Layers, Scale } from 'lucide-react';
+import { DownloadIcon } from '@/components/ui/icons';
 import { Footer } from '@/components/ui/Footer';
 import { LINKS, PRODUCT, SPECS } from '@/lib/content';
 
@@ -7,14 +7,12 @@ export const metadata: Metadata = { title: 'Open Source' };
 
 const DOWNLOADS = [
   {
-    icon: Layers,
     title: 'Сборка STEP',
     desc: 'Полная CAD-сборка: 157 деталей с именами и цветами. Открывается во FreeCAD, Fusion, SolidWorks, Onshape.',
     file: '/downloads/fliptap-v3.step',
     meta: 'STEP AP214 · 12.5 МБ',
   },
   {
-    icon: Box,
     title: '3D-модель GLB',
     desc: 'Облегчённая модель для веба и AR. Узлы сгруппированы так же, как во взрыв-схеме на сайте.',
     file: '/downloads/fliptap-v3.glb',
@@ -23,9 +21,9 @@ const DOWNLOADS = [
 ];
 
 const REPO_ITEMS = [
-  { icon: FileCode2, title: 'Прошивка', desc: 'Скетч Arduino: игровые режимы, драйвер люков, LCD-меню.', path: 'firmware/' },
-  { icon: Cpu, title: 'Шилд', desc: 'Схема и разводка платы-шилда для Arduino Uno.', path: 'hardware/shield/' },
-  { icon: Layers, title: 'STL для печати', desc: 'Печатные детали с рекомендуемыми профилями слайсера.', path: 'hardware/stl/' },
+  { title: 'Прошивка', desc: 'Скетч Arduino: игровые режимы, драйвер люков, LCD-меню.', path: 'firmware/' },
+  { title: 'Шилд', desc: 'Схема и разводка платы-шилда для Arduino Uno.', path: 'hardware/shield/' },
+  { title: 'STL для печати', desc: 'Печатные детали с рекомендуемыми профилями слайсера.', path: 'hardware/stl/' },
 ];
 
 const DOCS = [
@@ -64,13 +62,13 @@ export default function OpenSourcePage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-medium text-paper transition-colors hover:bg-amber"
             >
-              <Github size={18} /> Репозиторий на GitHub
+              Репозиторий на GitHub
             </a>
             <a
               href="#docs"
               className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 transition-colors hover:border-ink"
             >
-              <BookOpen size={18} /> Документация
+              Документация
             </a>
           </div>
         </div>
@@ -83,21 +81,20 @@ export default function OpenSourcePage() {
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {DOWNLOADS.map(({ icon: Icon, ...d }) => (
+          {DOWNLOADS.map((d) => (
             <a
               key={d.file}
               href={d.file}
               download
               className="group flex flex-col justify-between rounded-2xl border border-ink/15 bg-paper p-6 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
             >
-              <div className="flex items-start justify-between">
-                <Icon size={22} />
-                <span className="grid size-10 place-items-center rounded-full bg-amber text-black transition-transform group-hover:-translate-y-0.5">
-                  <Download size={18} />
-                </span>
-              </div>
-              <div className="mt-10">
-                <p className="font-display text-xl">{d.title}</p>
+              <div>
+                <div className="flex items-center justify-between gap-4">
+                  <p className="font-display text-xl">{d.title}</p>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber text-black">
+                    <DownloadIcon size={18} />
+                  </span>
+                </div>
                 <p className="mt-2 text-sm text-ink-soft group-hover:text-paper/70">{d.desc}</p>
                 <p className="label mt-5 text-ink-soft group-hover:text-amber">{d.meta}</p>
               </div>
@@ -105,25 +102,22 @@ export default function OpenSourcePage() {
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {REPO_ITEMS.map(({ icon: Icon, ...r }) => (
-            <a
-              key={r.path}
-              href={LINKS.github}
-              target="_blank"
-              rel="noreferrer"
-              className="group rounded-2xl border border-ink/15 p-6 transition-colors hover:border-ink"
-            >
-              <div className="flex items-center justify-between">
-                <Icon size={20} />
-                <ArrowUpRight size={18} className="text-ink-soft transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-              <p className="mt-8 font-medium">{r.title}</p>
-              <p className="mt-1 text-sm text-ink-soft">{r.desc}</p>
-              <p className="mt-4 font-mono text-xs text-ink-soft">{r.path}</p>
-            </a>
+        <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
+          {REPO_ITEMS.map((r) => (
+            <li key={r.path}>
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noreferrer"
+                className="group grid gap-1 py-5 md:grid-cols-[14rem_1fr_auto] md:items-baseline md:gap-6"
+              >
+                <span className="font-medium transition-colors group-hover:text-amber">{r.title}</span>
+                <span className="text-sm text-ink-soft">{r.desc}</span>
+                <span className="font-mono text-xs text-ink-soft">{r.path}</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section id="docs" className="scroll-mt-24 border-y border-ink/10 bg-paper-2">
@@ -133,12 +127,11 @@ export default function OpenSourcePage() {
             <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
               {DOCS.map(([title, desc]) => (
                 <li key={title}>
-                  <a href={LINKS.github} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-6 py-5">
+                  <a href={LINKS.github} target="_blank" rel="noreferrer" className="group block py-5">
                     <span>
-                      <span className="block font-medium">{title}</span>
+                      <span className="block font-medium transition-colors group-hover:text-amber">{title}</span>
                       <span className="mt-1 block text-sm text-ink-soft">{desc}</span>
                     </span>
-                    <ArrowUpRight size={18} className="shrink-0 text-ink-soft transition-colors group-hover:text-amber-deep" />
                   </a>
                 </li>
               ))}
@@ -169,15 +162,13 @@ export default function OpenSourcePage() {
           <div>
             <h2 className="font-display text-3xl font-semibold">Спецификации проекта</h2>
             <div className="mt-8 space-y-4 text-sm">
-              <p className="flex items-start gap-3">
-                <Scale size={18} className="mt-0.5 shrink-0" />
+              <p>
                 <span>
                   <span className="font-medium">Лицензии.</span>{' '}
-                  <span className="text-ink-soft">Железо — CERN-OHL-S v2, прошивка — MIT, документация — CC BY-SA 4.0.</span>
+                  <span className="text-ink-soft">Железо: CERN-OHL-S v2. Прошивка: MIT. Документация: CC BY-SA 4.0.</span>
                 </span>
               </p>
-              <p className="flex items-start gap-3">
-                <GitFork size={18} className="mt-0.5 shrink-0" />
+              <p>
                 <span>
                   <span className="font-medium">Контрибьюции.</span>{' '}
                   <span className="text-ink-soft">Новые игровые режимы, модификации корпуса и переводы документации приветствуются.</span>

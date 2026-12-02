@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Unbounded, Onest, JetBrains_Mono } from 'next/font/google';
 import { Header } from '@/components/ui/Header';
 import { SmoothScroll } from '@/components/ui/SmoothScroll';
-import { WarmGlow } from '@/components/ui/WarmGlow';
 import './globals.css';
 
 const unbounded = Unbounded({ subsets: ['latin', 'cyrillic'], variable: '--font-unbounded', weight: ['400', '500', '600', '700'] });
@@ -18,13 +17,13 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'FlipTap — открытая игровая платформа', template: '%s · FlipTap' },
+  title: { default: 'FlipTap: открытая игровая платформа', template: '%s · FlipTap' },
   openGraph: {
     type: 'website',
     siteName: 'FlipTap',
     locale: 'ru_RU',
-    title: 'FlipTap — открытая игровая платформа',
-    description: 'Шесть люков, зелёный — жми, красный — не жми. Открытое железо на Arduino.',
+    title: 'FlipTap: открытая игровая платформа',
+    description: 'Шесть люков: жми на зелёный, не трогай красный. Открытое железо на Arduino.',
   },
   description: 'Шесть люков на сервоприводах, RGB-подсветка и Arduino внутри. Открытое железо: STEP, прошивка, схемы.',
 };
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${unbounded.variable} ${onest.variable} ${jetbrains.variable}`}>
       <body>
-        <WarmGlow />
         <SmoothScroll>
           <Header />
           <main>{children}</main>

@@ -19,6 +19,23 @@ const BEST_KEY = 'fliptap-best';
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const isOpen = (s: HatchState) => s === 'green' || s === 'red';
 
+/** localStorage может быть запрещён браузером или содержать мусор — игра не должна от этого падать */
+function readBest() {
+  try {
+    const n = Number(localStorage.getItem(BEST_KEY));
+    return Number.isSafeInteger(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+function writeBest(value: number) {
+  try {
+    localStorage.setItem(BEST_KEY, String(value));
+  } catch {
+    // Рекорд останется только до перезагрузки страницы
+  }
+}
+
 export type ScoreEvent = { id: number; points: number; hatch: number };
 
 /**
@@ -48,7 +65,7 @@ export function useFlipTapGame() {
   const phaseRef = useRef<GamePhase>('idle');
 
   useEffect(() => {
-    setBest(Number(localStorage.getItem(BEST_KEY) ?? 0));
+    setBest(readBest());
   }, []);
 
   const later = useCallback((fn: () => void, ms: number) => {
@@ -134,7 +151,7 @@ export function useFlipTapGame() {
     setPhaseBoth('over');
     setBest((b) => {
       const next = Math.max(b, scoreRef.current);
-      localStorage.setItem(BEST_KEY, String(next));
+      writeBest(next);
       return next;
     });
   }, [clearAll]);

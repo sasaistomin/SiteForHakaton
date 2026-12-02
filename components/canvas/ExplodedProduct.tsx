@@ -134,7 +134,7 @@ export function ExplodedProduct({ progress, modelPath = MODEL_PATH, compact = fa
               ref={(el) => void (markers.current[i] = el)}
               className="flex items-center gap-2 opacity-0 transition-[opacity,transform] duration-300"
             >
-              <span className="grid size-7 place-items-center rounded-full bg-amber font-mono text-[11px] font-semibold text-black shadow-[0_0_0_4px_rgb(255_154_31/0.25)]">
+              <span className="grid size-7 place-items-center rounded-full bg-amber font-mono text-[11px] font-semibold text-black">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="label whitespace-nowrap rounded-sm bg-ink px-2 py-1 text-paper max-md:hidden">{stage.title}</span>

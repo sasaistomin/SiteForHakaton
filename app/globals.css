@@ -102,10 +102,6 @@ html.lenis body {
 /* «+10» над люком при попадании */
 .score-pop {
   animation: score-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  text-shadow: 0 0 18px rgb(61 255 154 / 0.6);
-}
-.score-pop--bad {
-  text-shadow: 0 0 18px rgb(255 74 58 / 0.7);
 }
 @keyframes score-pop {
   0% {

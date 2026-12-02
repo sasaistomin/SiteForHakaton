@@ -3,3 +3,5 @@ Hatch_Box_v3_assembly_closed.step
 .next
 node_modules
 *.tsbuildinfo
+.env*
+.data

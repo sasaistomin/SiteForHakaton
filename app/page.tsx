@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import { HomeExperience } from '@/components/ui/HomeExperience';
 import { Footer } from '@/components/ui/Footer';
 import { PRODUCT, SPECS } from '@/lib/content';
@@ -9,7 +8,7 @@ export default function HomePage() {
     <>
       <HomeExperience />
 
-      <section className="border-t border-ink/10 bg-surface/70 backdrop-blur-sm">
+      <section className="border-t border-ink/10 bg-surface">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
           <div>
             <p className="label text-amber">Что внутри</p>
@@ -17,14 +16,14 @@ export default function HomePage() {
               157 деталей. Ни одного секрета.
             </h2>
             <p className="mt-6 max-w-md text-ink-soft">
-              Разберите {PRODUCT.name} прямо в браузере: каждый узел отъезжает от корпуса, а рядом — что это и зачем.
+              Разберите {PRODUCT.name} прямо в браузере: каждый узел отъезжает от корпуса, а рядом написано, что это и зачем.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
                 href="/about"
                 className="inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 font-medium text-black transition-colors hover:bg-ink"
               >
-                Смотреть взрыв-схему <ArrowUpRight size={18} />
+                Смотреть взрыв-схему
               </Link>
               <Link
                 href="/buy"

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { CloseIcon, MenuIcon } from './icons';
 
 const NAV = [
   { href: '/', label: 'Главная' },
@@ -20,9 +20,9 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="FlipTap — на главную">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="FlipTap, на главную">
           <span className="grid size-7 grid-cols-2 gap-[3px] rounded-[5px] bg-ink p-[5px]">
             {[0, 1, 2, 3].map((i) => (
               <span
@@ -34,7 +34,7 @@ export function Header() {
           <span className="font-display text-sm font-semibold tracking-tight">FLIPTAP</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-ink/10 bg-paper/70 p-1 backdrop-blur-md md:flex">
+        <nav className="hidden items-center gap-1 rounded-full md:flex">
           {NAV.map((item) => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
@@ -61,17 +61,17 @@ export function Header() {
 
         <button
           type="button"
-          className="grid size-10 place-items-center rounded-full border border-ink/15 bg-paper/80 backdrop-blur md:hidden"
+          className="grid size-10 place-items-center rounded-full border border-ink/15 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
         >
-          {open ? <X size={18} /> : <Menu size={18} />}
+          {open ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
         </button>
       </div>
 
       {open && (
-        <nav className="mx-4 rounded-2xl border border-ink/10 bg-paper/95 p-2 shadow-xl backdrop-blur-md md:hidden">
+        <nav className="border-t border-ink/10 p-2 md:hidden">
           {NAV.map((item) => (
             <Link
               key={item.href}
