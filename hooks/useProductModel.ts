@@ -5,6 +5,10 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { MODEL_PATH } from '@/lib/content';
 
+/** Мелочь (винты, светодиоды) и спрятанная проводка тень заметно не меняют, а рисуются лишний раз */
+const MIN_SHADOW_RADIUS = 0.12;
+const NO_SHADOW = /^(Cable_|PCB_)/;
+
 export type ModelPart = {
   /** Узел-группа из GLB (shell, top, hatch_1 …) */
   object: THREE.Object3D;
@@ -29,11 +33,13 @@ export function useProductModel(modelPath: string = MODEL_PATH, options: { clone
     const root = scene.clone(true);
     const groups = new Map<string, ModelPart>();
     const box = new THREE.Box3();
+    const size = new THREE.Vector3();
 
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (mesh.isMesh) {
-        mesh.castShadow = true;
+        box.setFromObject(mesh);
+        mesh.castShadow = !NO_SHADOW.test(mesh.name) && box.getSize(size).length() / 2 > MIN_SHADOW_RADIUS;
         mesh.receiveShadow = true;
         if (cloneMaterials) {
           mesh.material = Array.isArray(mesh.material)

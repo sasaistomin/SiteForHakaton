@@ -7,11 +7,7 @@ import { ACCENTS, CONTACT_LIMITS, EDITIONS, MAX_QTY, SHELLS, formatPrice, parseC
 import { preloadModel } from '@/lib/preloadModel';
 import { MinusIcon, PlusIcon } from './icons';
 
-const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
-const ConfiguratorProduct = dynamic(
-  () => import('@/components/canvas/ConfiguratorProduct').then((m) => m.ConfiguratorProduct),
-  { ssr: false },
-);
+const BuyScene = dynamic(() => import('@/components/canvas/BuyScene').then((m) => m.BuyScene), { ssr: false });
 
 type Status = 'idle' | 'sending' | 'done';
 
@@ -62,9 +58,7 @@ export function Configurator() {
         <div className="grid-paper absolute inset-0" aria-hidden />
         <div className="warm-glow absolute top-1/2 left-1/2 size-[120%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
         <div className="absolute inset-0 cursor-grab active:cursor-grabbing">
-          <Scene cameraPosition={[0, 1.4, 5.4]} fov={30} floorY={-0.75}>
-            <ConfiguratorProduct shellColor={shell.hex} accentColor={accent.hex} />
-          </Scene>
+          <BuyScene shellColor={shell.hex} accentColor={accent.hex} />
         </div>
         <div className="pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between">
           <div>

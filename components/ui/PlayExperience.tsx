@@ -6,8 +6,7 @@ import { PENALTY_RED, POINTS_GREEN, useFlipTapGame } from '@/hooks/useFlipTapGam
 import { preloadModel } from '@/lib/preloadModel';
 import { WarmGlow } from './WarmGlow';
 
-const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
-const PlayProduct = dynamic(() => import('@/components/canvas/PlayProduct').then((m) => m.PlayProduct), { ssr: false });
+const PlayScene = dynamic(() => import('@/components/canvas/PlayScene').then((m) => m.PlayScene), { ssr: false });
 
 /** Положение модели: фронтом к игроку → переворот → игровое поле → возврат */
 type Pose = 'front' | 'flipping' | 'top' | 'returning';
@@ -57,7 +56,7 @@ export function PlayExperience() {
   const multiplier = Math.min(3, 1 + Math.floor(game.combo / 5));
   const total = game.hits + game.wrong + game.misses;
   const accuracy = total ? Math.round((game.hits / total) * 100) : 0;
-  const newRecord = phase === 'over' && game.score > 0 && game.score >= game.best;
+  const newRecord = phase === 'over' && game.isRecord;
 
   return (
     <section className="relative h-svh overflow-hidden select-none" aria-label="Игра FlipTap">
@@ -65,18 +64,16 @@ export function PlayExperience() {
       <div className="grid-paper absolute inset-0" aria-hidden />
 
       <div className="absolute inset-0">
-        <Scene cameraPosition={[0, 0.7, 6.2]} fov={30} floorY={null}>
-          <PlayProduct
-            flipped={pose === 'flipping' || pose === 'top'}
-            awaitingStart={pose === 'front'}
-            playing={phase === 'playing'}
-            hatches={game.hatches}
-            lastEvent={game.lastEvent}
-            onStart={pressStart}
-            onHatchTap={game.tap}
-            onSettled={onSettled}
-          />
-        </Scene>
+        <PlayScene
+          flipped={pose === 'flipping' || pose === 'top'}
+          awaitingStart={pose === 'front'}
+          playing={phase === 'playing'}
+          hatches={game.hatches}
+          lastEvent={game.lastEvent}
+          onStart={pressStart}
+          onHatchTap={game.tap}
+          onSettled={onSettled}
+        />
       </div>
 
       {/* Заголовок до игры */}

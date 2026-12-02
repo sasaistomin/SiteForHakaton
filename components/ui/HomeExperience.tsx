@@ -11,10 +11,7 @@ import { FeatureCard } from './FeatureCard';
 import { WarmGlow } from './WarmGlow';
 
 // 3D-слой грузится только на клиенте
-const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
-const RotatingProduct = dynamic(() => import('@/components/canvas/RotatingProduct').then((m) => m.RotatingProduct), {
-  ssr: false,
-});
+const HomeScene = dynamic(() => import('@/components/canvas/HomeScene').then((m) => m.HomeScene), { ssr: false });
 
 export function HomeExperience({ modelPath }: { modelPath?: string }) {
   preloadModel(modelPath);
@@ -37,11 +34,12 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
             trigger: container.current,
             start: 'top top',
             end: 'bottom bottom',
-            scrub: 0.8,
+            scrub: 0.4,
             onUpdate: (self) => {
               const time = self.progress * tl.duration();
               const idx = Math.max(0, Math.min(FEATURES.length, Math.floor((time - 1.2) / 2) + 1));
-              if (counter.current) counter.current.textContent = String(idx).padStart(2, '0');
+              const text = String(idx).padStart(2, '0');
+              if (counter.current && counter.current.textContent !== text) counter.current.textContent = text;
             },
           },
         });
@@ -80,9 +78,7 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
 
         {/* 3D-слой */}
         <div className="pointer-events-none absolute inset-0">
-          <Scene cameraPosition={[0, 1.5, isMobile ? 6.6 : 7]} floorY={isMobile ? -0.25 : -0.62}>
-            <RotatingProduct progress={progress} modelPath={modelPath} offsetY={isMobile ? 0.38 : 0.12} />
-          </Scene>
+          <HomeScene progress={progress} modelPath={modelPath} isMobile={isMobile} />
         </div>
 
         {/* UI-слой */}

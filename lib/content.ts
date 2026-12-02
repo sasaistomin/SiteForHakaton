@@ -2,8 +2,10 @@
  * Единая точка правды для модели и текстов продукта.
  * Чтобы заменить 3D-модель — поменяйте MODEL_PATH (или передайте проп
  * `modelPath` в <ProductModel/> / хук useProductModel).
+ * `?v=` — начало SHA-256 файла: модель кэшируется на год, новая версия должна менять адрес
+ * (тест tests/unit/content.test.ts подскажет нужное значение).
  */
-export const MODEL_PATH = '/models/fliptap.glb';
+export const MODEL_PATH = '/models/fliptap.glb?v=451188c0';
 
 export const PRODUCT = {
   name: 'FlipTap',

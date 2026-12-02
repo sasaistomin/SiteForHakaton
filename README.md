@@ -44,6 +44,18 @@ scripts/             step-to-glb.mjs — конвертер CAD → GLB
 - **Vercel:** Storage → подключить Upstash Redis (`KV_REST_API_URL` и `KV_REST_API_TOKEN` добавятся сами), затем redeploy.
   Заказы — в хеше `fliptap:orders`. Без Redis форма вернёт ошибку.
 
+## Тесты
+| Команда | Что проверяет |
+|---|---|
+| `npm test` | `tests/unit` (чистые функции, модель, CSP) и `tests/whitebox` (ветки кода: API, хранилище, игра, компоненты) |
+| `npm run test:coverage` | то же с покрытием и порогами |
+| `npm run test:e2e` | `tests/blackbox`: собранный сайт в Chromium и мобильном Safari |
+| `npm run test:all` | типы, покрытие и e2e |
+
+Перед первым e2e: `npx playwright install chromium webkit`. Заказы из тестов в `.data` не попадают.
+После замены модели обновите `?v=` в `MODEL_PATH`: тест покажет нужное значение.
+На macOS длинный прогон запускайте как `caffeinate -i npm run test:all`, чтобы компьютер не уснул.
+
 ## Деплой на Vercel
 
 Проект готов к деплою без настроек: `vercel.json` (Next.js, `npm ci`), `.vercelignore`

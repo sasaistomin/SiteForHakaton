@@ -16,8 +16,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { dedup, weld, join, meshopt, prune } from '@gltf-transform/functions';
-import { MeshoptEncoder } from 'meshoptimizer';
+import { dedup, weld, join, meshopt, prune, simplify } from '@gltf-transform/functions';
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
 const require = createRequire(import.meta.url);
 const occtimportjs = require('occt-import-js');
@@ -25,6 +25,7 @@ const occtimportjs = require('occt-import-js');
 const INPUT = process.argv[2] ?? 'Hatch_Box_v3_assembly_closed.step';
 const OUTPUT = process.argv[3] ?? 'public/models/fliptap.glb';
 const MAX_SIZE = 2.4;
+const SIMPLIFY_ERROR = Number(process.env.SIMPLIFY_ERROR ?? 0.001);
 
 /** Порядок важен: первое совпавшее правило выигрывает. */
 const GROUPS = [
@@ -170,9 +171,17 @@ for (const [g, node] of groupNodes) {
 console.log(`  групп: ${groupNodes.size} (${[...groupNodes.keys()].join(', ')}), материалов: ${materials.size}`);
 
 // ---- 4. Оптимизация и запись ----
-await MeshoptEncoder.ready;
+await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 // join: сливает примитивы одной детали с общим материалом (656 → 157 draw call'ов), имена узлов сохраняются
-await doc.transform(dedup(), weld(), join({ keepMeshes: true, keepNamed: true }), prune(), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
+// simplify: убирает треугольники, пока отклонение формы не превысит SIMPLIFY_ERROR от размера детали
+await doc.transform(
+  dedup(),
+  weld(),
+  join({ keepMeshes: true, keepNamed: true }),
+  simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: SIMPLIFY_ERROR }),
+  prune(),
+  meshopt({ encoder: MeshoptEncoder, level: 'high' }),
+);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
 await io.write(OUTPUT, doc);

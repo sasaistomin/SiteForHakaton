@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
@@ -8,6 +8,7 @@ import { MODEL_PATH } from '@/lib/content';
 import { useProductModel } from '@/hooks/useProductModel';
 import { HATCH_COUNT, type HatchState, type ScoreEvent } from '@/hooks/useFlipTapGame';
 import { gsap } from '@/lib/gsap';
+import { frameStep } from '@/lib/motion';
 
 type Props = {
   flipped: boolean;
@@ -129,7 +130,6 @@ export function PlayProduct({
       const wellCenter = wellNode ? box.setFromObject(wellNode).getCenter(new THREE.Vector3()) : shutterCenter.clone();
       const light = new THREE.PointLight('#ffa63d', 0, 0.9, 1.6);
       light.position.copy(wellCenter).add(new THREE.Vector3(0, 0.12, 0));
-      scene.add(light);
 
       list.push({
         pivot,
@@ -147,12 +147,11 @@ export function PlayProduct({
     return { startMaterials: materialsOf(startNode), startCenter, hatches: list };
   }, [scene]);
 
-  useEffect(
-    () => () => {
-      rig.hatches.forEach((h) => h.light.removeFromParent());
-    },
-    [rig],
-  );
+  // До прогрева шейдеров: число источников света влияет на их код
+  useLayoutEffect(() => {
+    rig.hatches.forEach((h) => scene.add(h.light));
+    return () => rig.hatches.forEach((h) => h.light.removeFromParent());
+  }, [rig, scene]);
 
   const startGlow = useMemo(() => new THREE.Color('#ff8a1f'), []);
 
@@ -164,7 +163,8 @@ export function PlayProduct({
     if (first.current) {
       first.current = false;
       p.rotation.set(FRONT.x, FRONT.y, 0);
-      return;
+      // START могли нажать до загрузки модели: тогда сразу переворачиваем
+      if (!flipped) return;
     }
     const target = flipped ? TOP : FRONT;
     // Перевёрнутая модель выше по кадру — чуть уменьшаем и опускаем, чтобы не наезжала на HUD
@@ -180,7 +180,7 @@ export function PlayProduct({
 
   // ---- Кадр: створки, свет, подсветка START ----
   useFrame(({ clock }, delta) => {
-    const dt = Math.min(delta, 1 / 30);
+    const dt = frameStep(delta);
 
     const pulse = awaitingStart ? (hover === 'start' ? 0.9 : 0.35) + Math.sin(clock.elapsedTime * 3) * 0.25 : 0;
     for (const m of rig.startMaterials) m.emissive.copy(startGlow).multiplyScalar(Math.max(pulse, 0));
@@ -227,7 +227,8 @@ export function PlayProduct({
         <primitive
           object={scene}
           onPointerDown={onPointerDown}
-          onPointerMove={(e: ThreeEvent<PointerEvent>) => setHover(classify(e.object)?.kind ?? null)}
+          // Вне START и раунда наведение не нужно: не тратим время на raycast
+          onPointerMove={awaitingStart || playing ? (e: ThreeEvent<PointerEvent>) => setHover(classify(e.object)?.kind ?? null) : undefined}
           onPointerOut={() => setHover(null)}
         />
 

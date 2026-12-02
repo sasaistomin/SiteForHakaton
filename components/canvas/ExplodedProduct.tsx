@@ -8,6 +8,7 @@ import { EXPLODE_STAGES, MODEL_PATH } from '@/lib/content';
 import type { ProgressRef } from '@/hooks/useScrollProgress';
 import { useProductModel } from '@/hooks/useProductModel';
 import { stageWindow } from '@/lib/explode';
+import { frameStep } from '@/lib/motion';
 
 type Props = {
   progress: ProgressRef;
@@ -71,8 +72,8 @@ export function ExplodedProduct({ progress, modelPath = MODEL_PATH, compact = fa
   const camTarget = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((_, delta) => {
-    const dt = Math.min(delta, 1 / 30);
-    smooth.current = damp(smooth.current, progress.current, 5, dt);
+    const dt = frameStep(delta);
+    smooth.current = damp(smooth.current, progress.current, 7, dt);
     const p = smooth.current;
 
     let maxT = 0;

@@ -5,7 +5,9 @@ import { useFrame } from '@react-three/fiber';
 import { PresentationControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { MODEL_PATH } from '@/lib/content';
+import { useReducedMotion } from '@/hooks/useMediaQuery';
 import { useProductModel } from '@/hooks/useProductModel';
+import { frameStep } from '@/lib/motion';
 
 type Props = {
   shellColor: string;
@@ -20,6 +22,7 @@ const ACCENT = /^(Button_Cap_\d|Start_Cap)$/;
 export function ConfiguratorProduct({ shellColor, accentColor, modelPath = MODEL_PATH }: Props) {
   const { scene } = useProductModel(modelPath, { cloneMaterials: true });
   const spin = useRef<THREE.Group>(null);
+  const reduced = useReducedMotion();
 
   const targets = useMemo(() => {
     const shell: THREE.MeshStandardMaterial[] = [];
@@ -40,10 +43,11 @@ export function ConfiguratorProduct({ shellColor, accentColor, modelPath = MODEL
   const accentTarget = useMemo(() => new THREE.Color(accentColor), [accentColor]);
 
   useFrame((_, delta) => {
-    const k = 1 - Math.exp(-6 * Math.min(delta, 1 / 30));
+    const dt = frameStep(delta);
+    const k = 1 - Math.exp(-6 * dt);
     for (const m of targets.shell) m.color.lerp(shellTarget, k);
     for (const m of targets.accent) m.color.lerp(accentTarget, k);
-    if (spin.current) spin.current.rotation.y += delta * 0.12;
+    if (spin.current && !reduced) spin.current.rotation.y += dt * 0.12;
   });
 
   return (

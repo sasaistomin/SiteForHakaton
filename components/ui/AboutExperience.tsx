@@ -10,10 +10,7 @@ import { useIsMobile } from '@/hooks/useMediaQuery';
 import { preloadModel } from '@/lib/preloadModel';
 import { WarmGlow } from './WarmGlow';
 
-const Scene = dynamic(() => import('@/components/canvas/Scene').then((m) => m.Scene), { ssr: false });
-const ExplodedProduct = dynamic(() => import('@/components/canvas/ExplodedProduct').then((m) => m.ExplodedProduct), {
-  ssr: false,
-});
+const AboutScene = dynamic(() => import('@/components/canvas/AboutScene').then((m) => m.AboutScene), { ssr: false });
 
 /** Длина таймлайна GSAP = 1, поэтому окна этапов совпадают с прогрессом в 3D-слое. */
 export function AboutExperience({ modelPath }: { modelPath?: string }) {
@@ -32,7 +29,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
       mm.add({ desktop: '(min-width: 768px)', mobile: '(max-width: 767px)' }, (ctx) => {
         const desktop = ctx.conditions?.desktop;
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: container.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+          scrollTrigger: { trigger: container.current, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
         });
         tl.set({}, {}, 1); // фиксируем длительность = 1
         tl.to(intro.current, { autoAlpha: 0, y: -30, duration: 0.04 }, 0.03);
@@ -62,9 +59,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
         <div className="grid-paper absolute inset-0" aria-hidden />
 
         <div className="pointer-events-none absolute inset-0 max-md:bottom-[30%]">
-          <Scene cameraPosition={[2.1, 2.1, 4.1]} floorY={null} fov={isMobile ? 34 : 30}>
-            <ExplodedProduct progress={progress} modelPath={modelPath} compact={isMobile} />
-          </Scene>
+          <AboutScene progress={progress} modelPath={modelPath} isMobile={isMobile} />
         </div>
 
         <div ref={intro} className="absolute inset-x-0 bottom-0 px-5 pb-12 md:px-8 md:pb-16">

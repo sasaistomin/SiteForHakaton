@@ -54,6 +54,7 @@ export function useFlipTapGame() {
   const [timeLeft, setTimeLeft] = useState(ROUND_MS);
   const [countdown, setCountdown] = useState(3);
   const [best, setBest] = useState(0);
+  const [isRecord, setIsRecord] = useState(false);
   const [lastEvent, setLastEvent] = useState<ScoreEvent | null>(null);
 
   const state = useRef<HatchState[]>(Array(HATCH_COUNT).fill('closed'));
@@ -62,10 +63,12 @@ export function useFlipTapGame() {
   const startedAt = useRef(0);
   const comboRef = useRef(0);
   const scoreRef = useRef(0);
+  const bestRef = useRef(0);
   const phaseRef = useRef<GamePhase>('idle');
 
   useEffect(() => {
-    setBest(readBest());
+    bestRef.current = readBest();
+    setBest(bestRef.current);
   }, []);
 
   const later = useCallback((fn: () => void, ms: number) => {
@@ -149,11 +152,14 @@ export function useFlipTapGame() {
     state.current = Array(HATCH_COUNT).fill('closed');
     setHatches(state.current);
     setPhaseBoth('over');
-    setBest((b) => {
-      const next = Math.max(b, scoreRef.current);
-      writeBest(next);
-      return next;
-    });
+    // Рекорд — только если прежний результат побит, а не повторён
+    const record = scoreRef.current > bestRef.current;
+    setIsRecord(record);
+    if (record) {
+      bestRef.current = scoreRef.current;
+      setBest(bestRef.current);
+      writeBest(bestRef.current);
+    }
   }, [clearAll]);
 
   const start = useCallback(() => {
@@ -169,6 +175,7 @@ export function useFlipTapGame() {
     setMisses(0);
     setTimeLeft(ROUND_MS);
     setLastEvent(null);
+    setIsRecord(false);
     setPhaseBoth('countdown');
     setCountdown(3);
     later(() => setCountdown(2), 700);
@@ -232,6 +239,7 @@ export function useFlipTapGame() {
     wrong,
     misses,
     best,
+    isRecord,
     countdown,
     lastEvent,
     timeLeft,

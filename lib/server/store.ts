@@ -5,14 +5,14 @@ import type { Order } from '@/lib/order';
 /**
  * Хранилище заказов и счётчиков запросов.
  * - Есть переменные Upstash Redis (Vercel → Storage) — данные там.
- * - Нет — локальный файл .data/orders.json. На Vercel диск временный, поэтому там без Redis
+ * - Нет — локальный файл .data/orders.json (папку меняет ORDERS_DIR, её используют тесты). На Vercel диск временный, поэтому там без Redis
  *   заказ отклоняется с ошибкой, а не теряется молча.
  */
 const REDIS_URL = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const REDIS_TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 const useRedis = Boolean(REDIS_URL && REDIS_TOKEN);
 const KEY = 'fliptap:orders';
-const FILE = path.join(process.cwd(), '.data', 'orders.json');
+const FILE = path.join(process.env.ORDERS_DIR ?? path.join(process.cwd(), '.data'), 'orders.json');
 
 type Command = (string | number)[];
 

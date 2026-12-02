@@ -1,22 +1,23 @@
 'use client';
 
-import { Html, useProgress } from '@react-three/drei';
+import { useProgress } from '@react-three/drei';
 
-/** Оверлей загрузки внутри Canvas — показывается, пока Suspense ждёт меши. */
+/**
+ * Оверлей загрузки поверх холста: виден, пока грузится модель и компилируются шейдеры.
+ * Это обычный DOM, а не <Html> внутри Canvas: тот падал с ошибкой removeChild, когда Suspense убирал его.
+ */
 export function Loader() {
-  const { progress, item } = useProgress();
+  const { progress, active } = useProgress();
   const pct = Math.round(progress);
   return (
-    <Html center zIndexRange={[20, 0]}>
-      <div className="flex w-56 flex-col items-center gap-3 text-ink" role="status" aria-live="polite">
+    <div className="pointer-events-none absolute inset-0 grid place-items-center">
+      <div className="flex w-56 flex-col items-center gap-3 text-ink" role="status" aria-label="Загрузка 3D-модели">
         <span className="font-display text-4xl tabular-nums">{pct}%</span>
         <div className="h-px w-full bg-line">
           <div className="h-px bg-amber-deep transition-[width] duration-200" style={{ width: `${pct}%` }} />
         </div>
-        <span className="label text-ink-soft">
-          {item ? 'Загружаем меши и материалы' : 'Подготовка сцены'}
-        </span>
+        <span className="label text-ink-soft">{active ? 'Загружаем меши и материалы' : 'Подготовка сцены'}</span>
       </div>
-    </Html>
+    </div>
   );
 }
