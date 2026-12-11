@@ -59,7 +59,7 @@ export function PlayExperience() {
   const newRecord = phase === 'over' && game.isRecord;
 
   return (
-    <section className="relative h-svh overflow-hidden select-none" aria-label="Игра FlipTap">
+    <section className="relative h-svh overflow-hidden select-none" aria-label="Гра FlipTap">
       <WarmGlow />
       <div className="grid-paper absolute inset-0" aria-hidden />
 
@@ -79,9 +79,9 @@ export function PlayExperience() {
       {/* Заголовок до игры */}
       {(pose === 'front' || pose === 'flipping' || pose === 'returning') && (
         <div className="pointer-events-none absolute inset-x-0 top-24 px-5 text-center md:top-28">
-          <p className="label text-amber">FlipTap · Играть</p>
+          <p className="label text-amber">FlipTap · Грати</p>
           <h1 className="mt-3 font-display text-[clamp(1.6rem,3.6vw,3rem)] leading-tight font-semibold">
-            {pose === 'flipping' ? 'Открываем поле…' : 'Готовы? Нажмите START на корпусе.'}
+            {pose === 'flipping' ? 'Відкриваємо поле…' : 'Готові? Натисніть START на корпусі.'}
           </h1>
         </div>
       )}
@@ -91,7 +91,7 @@ export function PlayExperience() {
         <div className="pointer-events-none absolute inset-x-0 top-20 px-5 md:top-24">
           <div className="mx-auto flex max-w-3xl items-end justify-between gap-4">
             <div>
-              <p className="label text-ink-soft">Счёт</p>
+              <p className="label text-ink-soft">Рахунок</p>
               <p
                 key={game.lastEvent?.points && game.lastEvent.points < 0 ? game.lastEvent.id : 'score'}
                 className={`font-display text-4xl font-bold tabular-nums md:text-5xl ${game.lastEvent && game.lastEvent.points < 0 ? 'score-flash-bad' : ''}`}
@@ -100,14 +100,14 @@ export function PlayExperience() {
               </p>
             </div>
             <div className="text-center">
-              <p className="label text-ink-soft">Серия</p>
+              <p className="label text-ink-soft">Серія</p>
               <p className="font-display text-2xl tabular-nums md:text-3xl">
                 {game.combo}
                 {multiplier > 1 && <span className="ml-2 text-amber">×{multiplier}</span>}
               </p>
             </div>
             <div className="text-right">
-              <p className="label text-ink-soft">Время</p>
+              <p className="label text-ink-soft">Час</p>
               <p className={`font-display text-4xl font-bold tabular-nums md:text-5xl ${secs <= 5 && phase === 'playing' ? 'text-[#ff3b2f]' : ''}`}>
                 {phase === 'playing' ? secs : 30}
               </p>
@@ -135,14 +135,14 @@ export function PlayExperience() {
       {pose === 'top' && phase === 'over' && (
         <div className="absolute inset-0 grid place-items-center bg-paper/85 px-5" role="dialog" aria-label="Результат">
           <div className="w-full max-w-sm rounded-3xl border border-amber/30 bg-surface p-7 text-center">
-            <p className="label text-amber">{newRecord ? 'Новый рекорд!' : 'Раунд окончен'}</p>
+            <p className="label text-amber">{newRecord ? 'Новий рекорд!' : 'Раунд завершено'}</p>
             <p className="mt-3 font-display text-6xl font-bold tabular-nums">{game.score}</p>
-            <p className="mt-1 text-sm text-ink-soft">очков</p>
+            <p className="mt-1 text-sm text-ink-soft">очок</p>
             <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
               {[
-                ['Зелёных', game.hits],
-                ['Красных', game.wrong],
-                ['Упущено', game.misses],
+                ['Зелених', game.hits],
+                ['Червоних', game.wrong],
+                ['Пропущено', game.misses],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-baseline justify-between py-2.5">
                   <dt className="text-sm text-ink-soft">{k}</dt>
@@ -152,7 +152,7 @@ export function PlayExperience() {
             </dl>
             <p className="mt-5 flex items-center justify-center gap-4 text-sm text-ink-soft">
               <span>
-                Точность: <span className="text-ink tabular-nums">{accuracy}%</span>
+                Точність: <span className="text-ink tabular-nums">{accuracy}%</span>
               </span>
               <span>
                 Рекорд: <span className="text-ink tabular-nums">{game.best}</span>
@@ -165,14 +165,14 @@ export function PlayExperience() {
                 autoFocus
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-amber py-3 font-medium text-black transition-colors hover:bg-amber-deep"
               >
-                Ещё раз
+                Ще раз
               </button>
               <button
                 type="button"
                 onClick={goBack}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm transition-colors hover:border-ink"
               >
-                Перевернуть обратно
+                Перевернути назад
               </button>
             </div>
           </div>
@@ -184,7 +184,7 @@ export function PlayExperience() {
         {pose === 'front' && (
           <>
             <p className="max-w-2xl text-center text-sm text-ink-soft">
-              Люки открываются случайно, кнопка внутри светится зелёным или красным. 30 секунд.
+              Люки відчиняються випадково, кнопка всередині світиться зеленим або червоним. 30 секунд.
             </p>
             <Legend />
             <button
@@ -192,14 +192,14 @@ export function PlayExperience() {
               onClick={pressStart}
               className="label rounded-full border border-ink/15 px-4 py-2 text-ink-soft transition-colors hover:border-amber hover:text-amber"
             >
-              Или нажмите здесь / Enter
+              Або натисніть тут / Enter
             </button>
           </>
         )}
         {phase === 'playing' && (
           <>
             <Legend />
-            <p className="label text-ink-soft">Тап по кнопке · клавиши 1–6</p>
+            <p className="label text-ink-soft">Тап по кнопці · клавіші 1–6</p>
           </>
         )}
       </div>
@@ -212,10 +212,10 @@ function Legend() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="inline-flex items-center gap-2 rounded-full border border-[#19ff6a]/40 bg-[#19ff6a]/10 px-3 py-1 text-sm">
-        <span className="size-2.5 rounded-full bg-[#19ff6a]" /> Жми · +{POINTS_GREEN}
+        <span className="size-2.5 rounded-full bg-[#19ff6a]" /> Тисни · +{POINTS_GREEN}
       </span>
       <span className="inline-flex items-center gap-2 rounded-full border border-[#ff1e1e]/40 bg-[#ff1e1e]/10 px-3 py-1 text-sm">
-        <span className="size-2.5 rounded-full bg-[#ff1e1e]" /> Не жми · −{PENALTY_RED}
+        <span className="size-2.5 rounded-full bg-[#ff1e1e]" /> Не тисни · −{PENALTY_RED}
       </span>
     </div>
   );

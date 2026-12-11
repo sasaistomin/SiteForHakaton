@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 const PAGES = [
-  { path: '/', heading: /Шесть люков/, canvas: true },
-  { path: '/about', heading: /Игровая коробка/, canvas: true },
-  { path: '/buy', heading: /Соберите свой FlipTap/, canvas: true },
-  { path: '/play', heading: /Нажмите START/, canvas: true },
-  { path: '/opensource', heading: /Берите, печатайте/, canvas: false },
+  { path: '/', heading: /Шість люків/, canvas: true },
+  { path: '/about', heading: /Ігрова коробка/, canvas: true },
+  { path: '/buy', heading: /Зберіть свій FlipTap/, canvas: true },
+  { path: '/play', heading: /Натисніть START/, canvas: true },
+  { path: '/opensource', heading: /Беріть, друкуйте/, canvas: false },
 ];
 
 for (const { path, heading, canvas } of PAGES) {
@@ -37,18 +37,18 @@ test('позитивный: пока модель грузится, виден �
     await r.continue();
   });
   await page.goto('/buy');
-  await expect(page.getByRole('status', { name: 'Загрузка 3D-модели' })).toContainText('%');
+  await expect(page.getByRole('status', { name: 'Завантаження 3D-моделі' })).toContainText('%');
   await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'false');
   release();
   await expect(page.locator('canvas')).toHaveAttribute('data-ready', 'true');
-  await expect(page.getByRole('status', { name: 'Загрузка 3D-модели' })).toHaveCount(0);
+  await expect(page.getByRole('status', { name: 'Завантаження 3D-моделі' })).toHaveCount(0);
 });
 
 test('негативный: модель не загрузилась, но форма заказа работает', async ({ page }) => {
   await page.route('**/*.glb*', (r) => r.abort());
   await page.goto('/buy');
-  await expect(page.getByText('3D-модель не загрузилась')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Соберите свой FlipTap');
-  await page.getByRole('button', { name: 'Увеличить' }).click();
+  await expect(page.getByText('3D-модель не завантажилася')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Зберіть свій FlipTap');
+  await page.getByRole('button', { name: 'Збільшити' }).click();
   await expect(page.locator('output')).toHaveText('2');
 });

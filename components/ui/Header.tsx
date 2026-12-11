@@ -6,10 +6,10 @@ import { useEffect, useState } from 'react';
 import { CloseIcon, MenuIcon } from './icons';
 
 const NAV = [
-  { href: '/', label: 'Главная' },
-  { href: '/about', label: 'Что это?' },
-  { href: '/buy', label: 'Купить' },
-  { href: '/play', label: 'Играть' },
+  { href: '/', label: 'Головна' },
+  { href: '/about', label: 'Що це?' },
+  { href: '/buy', label: 'Купити' },
+  { href: '/play', label: 'Грати' },
   { href: '/opensource', label: 'Open Source' },
 ];
 
@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="FlipTap, на главную">
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="FlipTap, на головну">
           <span className="grid size-7 grid-cols-2 gap-[3px] rounded-[5px] bg-ink p-[5px]">
             {[0, 1, 2, 3].map((i) => (
               <span
@@ -56,7 +56,7 @@ export function Header() {
           href="/buy"
           className="hidden rounded-full bg-amber px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-amber-deep md:inline-block"
         >
-          Предзаказ
+          Передзамовлення
         </Link>
 
         <button
@@ -64,7 +64,7 @@ export function Header() {
           className="grid size-10 place-items-center rounded-full border border-ink/15 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+          aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
         >
           {open ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
         </button>

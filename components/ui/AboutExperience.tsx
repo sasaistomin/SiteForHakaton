@@ -53,7 +53,7 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
   );
 
   return (
-    <section ref={container} className="relative h-[900vh]" aria-label="Взрыв-схема">
+    <section ref={container} className="relative h-[900vh]" aria-label="Вибух-схема">
       <div className="sticky top-0 h-svh overflow-hidden">
         <WarmGlow />
         <div className="grid-paper absolute inset-0" aria-hidden />
@@ -64,12 +64,12 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
 
         <div ref={intro} className="absolute inset-x-0 bottom-0 px-5 pb-12 md:px-8 md:pb-16">
           <div className="mx-auto max-w-7xl">
-            <p className="label text-amber-deep">Что это?</p>
+            <p className="label text-amber-deep">Що це?</p>
             <h1 className="mt-4 max-w-3xl font-display text-[clamp(2rem,5vw,4.25rem)] leading-[0.98] font-semibold tracking-tight">
-              Игровая коробка, которую можно разобрать до винтика
+              Ігрова коробка, яку можна розібрати до гвинтика
             </h1>
             <p className="mt-5 max-w-xl text-ink-soft">
-              Шесть модулей, мозг на Arduino, автономное питание. Прокрутите вниз, и FlipTap разложится на узлы.
+              Шість модулів, мозок на Arduino, автономне живлення. Прокрутіть униз, і FlipTap розкладеться на вузли.
             </p>
           </div>
         </div>
@@ -104,9 +104,9 @@ export function AboutExperience({ modelPath }: { modelPath?: string }) {
           ref={outro}
           className="invisible absolute inset-x-4 bottom-5 rounded-2xl border border-amber/30 bg-surface p-5 text-ink md:inset-x-auto md:bottom-auto md:top-1/2 md:right-8 md:w-[300px] md:-translate-y-1/2 md:p-6 lg:right-14"
         >
-          <p className="label text-amber">Полная разборка</p>
-          <p className="mt-3 font-display text-2xl leading-tight font-semibold">13 узлов · 157 деталей · 0 клея</p>
-          <p className="mt-3 text-sm text-ink-soft">Всё собирается обратно на винтах M3 и JST-разъёмах.</p>
+          <p className="label text-amber">Повне розбирання</p>
+          <p className="mt-3 font-display text-2xl leading-tight font-semibold">13 вузлів · 157 деталей · 0 клею</p>
+          <p className="mt-3 text-sm text-ink-soft">Усе збирається назад на гвинтах M3 і JST-роз’ємах.</p>
         </div>
 
         {/* Индикатор этапов */}

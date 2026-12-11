@@ -34,5 +34,5 @@ export async function readJson(request: Request): Promise<Record<string, unknown
 
 export function storageError(e: unknown) {
   console.error('[storage]', e instanceof Error ? e.message : e);
-  return fail(503, 'Хранилище временно недоступно. Попробуйте позже.');
+  return fail(503, 'Сховище тимчасово недоступне. Спробуйте пізніше.');
 }

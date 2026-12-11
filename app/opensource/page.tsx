@@ -7,30 +7,30 @@ export const metadata: Metadata = { title: 'Open Source' };
 
 const DOWNLOADS = [
   {
-    title: 'Сборка STEP',
-    desc: 'Полная CAD-сборка: 157 деталей с именами и цветами. Открывается во FreeCAD, Fusion, SolidWorks, Onshape.',
+    title: 'Збірка STEP',
+    desc: 'Повна CAD-збірка: 157 деталей з іменами та кольорами. Відкривається у FreeCAD, Fusion, SolidWorks, Onshape.',
     file: '/downloads/fliptap-v3.step',
     meta: 'STEP AP214 · 12.5 МБ',
   },
   {
     title: '3D-модель GLB',
-    desc: 'Облегчённая модель для веба и AR. Узлы сгруппированы так же, как во взрыв-схеме на сайте.',
+    desc: 'Полегшена модель для вебу та AR. Вузли згруповані так само, як у вибух-схемі на сайті.',
     file: '/downloads/fliptap-v3.glb',
     meta: 'glTF 2.0 · meshopt · 1.8 МБ',
   },
 ];
 
 const REPO_ITEMS = [
-  { title: 'Прошивка', desc: 'Скетч Arduino: игровые режимы, драйвер люков, LCD-меню.', path: 'firmware/' },
-  { title: 'Шилд', desc: 'Схема и разводка платы-шилда для Arduino Uno.', path: 'hardware/shield/' },
-  { title: 'STL для печати', desc: 'Печатные детали с рекомендуемыми профилями слайсера.', path: 'hardware/stl/' },
+  { title: 'Прошивка', desc: 'Скетч Arduino: ігрові режими, драйвер люків, LCD-меню.', path: 'firmware/' },
+  { title: 'Шилд', desc: 'Схема й розведення плати-шилда для Arduino Uno.', path: 'hardware/shield/' },
+  { title: 'STL для друку', desc: 'Друковані деталі з рекомендованими профілями слайсера.', path: 'hardware/stl/' },
 ];
 
 const DOCS = [
-  ['Быстрый старт', 'Прошить плату и запустить первую игру за 10 минут'],
-  ['Руководство по сборке', 'Пошагово: от корпуса до калибровки сервоприводов'],
-  ['API прошивки', 'Как написать свой игровой режим: люки, свет, кнопки, звук'],
-  ['Распиновка шилда', 'Какой JST-разъём куда идёт и на каком пине'],
+  ['Швидкий старт', 'Прошити плату й запустити першу гру за 10 хвилин'],
+  ['Посібник зі збирання', 'Покроково: від корпусу до калібрування сервоприводів'],
+  ['API прошивки', 'Як написати свій ігровий режим: люки, світло, кнопки, звук'],
+  ['Розпіновка шилда', 'Який JST-роз’єм куди йде і на якому піні'],
 ];
 
 const PINOUT: [string, string][] = [
@@ -49,11 +49,11 @@ export default function OpenSourcePage() {
         <div className="mx-auto max-w-7xl px-5 pt-32 pb-16 md:px-8 md:pt-40 md:pb-24">
           <p className="label text-amber-deep">Open Source Hardware</p>
           <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.2rem,6vw,4.75rem)] leading-[0.96] font-semibold tracking-tight">
-            Берите, печатайте, меняйте.
+            Беріть, друкуйте, змінюйте.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-soft">
-            {PRODUCT.name} открыт целиком: CAD-сборка, прошивка, схема шилда и документация. Форкайте и присылайте
-            свои игровые режимы.
+            {PRODUCT.name} відкритий повністю: CAD-збірка, прошивка, схема шилда й документація. Форкайте та надсилайте
+            свої ігрові режими.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
@@ -62,13 +62,13 @@ export default function OpenSourcePage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-medium text-paper transition-colors hover:bg-amber"
             >
-              Репозиторий на GitHub
+              Репозиторій на GitHub
             </a>
             <a
               href="#docs"
               className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 transition-colors hover:border-ink"
             >
-              Документация
+              Документація
             </a>
           </div>
         </div>
@@ -76,8 +76,8 @@ export default function OpenSourcePage() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="flex items-end justify-between gap-6">
-          <h2 className="font-display text-3xl font-semibold">Файлы</h2>
-          <p className="label text-ink-soft">Ревизия {PRODUCT.version}</p>
+          <h2 className="font-display text-3xl font-semibold">Файли</h2>
+          <p className="label text-ink-soft">Ревізія {PRODUCT.version}</p>
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -123,7 +123,7 @@ export default function OpenSourcePage() {
       <section id="docs" className="scroll-mt-24 border-y border-ink/10 bg-paper-2">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8">
           <div>
-            <h2 className="font-display text-3xl font-semibold">Документация</h2>
+            <h2 className="font-display text-3xl font-semibold">Документація</h2>
             <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
               {DOCS.map(([title, desc]) => (
                 <li key={title}>
@@ -139,7 +139,7 @@ export default function OpenSourcePage() {
           </div>
 
           <div>
-            <h2 className="font-display text-3xl font-semibold">Распиновка шилда</h2>
+            <h2 className="font-display text-3xl font-semibold">Розпіновка шилда</h2>
             <div className="mt-8 overflow-hidden rounded-2xl border border-ink/10 bg-surface p-6 font-mono text-sm text-ink">
               <p className="text-ink-soft">{'// fliptap/pins.h'}</p>
               <table className="mt-4 w-full">
@@ -160,18 +160,18 @@ export default function OpenSourcePage() {
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <div className="grid gap-12 md:grid-cols-[1fr_1.3fr]">
           <div>
-            <h2 className="font-display text-3xl font-semibold">Спецификации проекта</h2>
+            <h2 className="font-display text-3xl font-semibold">Специфікації проєкту</h2>
             <div className="mt-8 space-y-4 text-sm">
               <p>
                 <span>
-                  <span className="font-medium">Лицензии.</span>{' '}
-                  <span className="text-ink-soft">Железо: CERN-OHL-S v2. Прошивка: MIT. Документация: CC BY-SA 4.0.</span>
+                  <span className="font-medium">Ліцензії.</span>{' '}
+                  <span className="text-ink-soft">Залізо: CERN-OHL-S v2. Прошивка: MIT. Документація: CC BY-SA 4.0.</span>
                 </span>
               </p>
               <p>
                 <span>
-                  <span className="font-medium">Контрибьюции.</span>{' '}
-                  <span className="text-ink-soft">Новые игровые режимы, модификации корпуса и переводы документации приветствуются.</span>
+                  <span className="font-medium">Внески.</span>{' '}
+                  <span className="text-ink-soft">Нові ігрові режими, модифікації корпусу й переклади документації вітаються.</span>
                 </span>
               </p>
             </div>

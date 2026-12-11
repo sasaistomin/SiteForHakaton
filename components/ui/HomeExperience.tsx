@@ -65,7 +65,7 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
   );
 
   return (
-    <section ref={container} className="relative h-[700vh]" aria-label="Обзор продукта">
+    <section ref={container} className="relative h-[700vh]" aria-label="Огляд продукту">
       <div className="sticky top-0 h-svh overflow-hidden">
         <WarmGlow />
         <div className="grid-paper absolute inset-0" aria-hidden />
@@ -86,7 +86,7 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
           <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
               <p className="label text-amber-deep">
-                {PRODUCT.name} {PRODUCT.version} · открытое железо
+                {PRODUCT.name} {PRODUCT.version} · відкрите залізо
               </p>
               <h1 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[0.98] font-semibold tracking-tight">
                 {PRODUCT.tagline}
@@ -95,7 +95,7 @@ export function HomeExperience({ modelPath }: { modelPath?: string }) {
             <div className="max-w-sm">
               <p className="text-ink-soft">{PRODUCT.description}</p>
               <p className="label mt-5 text-ink">
-                Листайте, чтобы покрутить
+                Гортайте, щоб покрутити
               </p>
             </div>
           </div>

@@ -46,7 +46,7 @@ describe('ветка «локальный файл»', () => {
   });
   it('негативный: на Vercel без Redis заказ отклоняется', async () => {
     vi.stubEnv('VERCEL', '1');
-    await expect((await load()).createOrder(order('a'))).rejects.toThrow(/хранилище/i);
+    await expect((await load()).createOrder(order('a'))).rejects.toThrow(/сховище/i);
   });
 });
 

@@ -17,7 +17,7 @@ describe('POST /api/orders: позитивные', () => {
   it('сохраняет заказ, цену считает сам и игнорирует присланную', async () => {
     expect((await send({ ...valid, total: 1, price: 1, id: 'hack' })).status).toBe(201);
     const saved = vi.mocked(createOrder).mock.calls[0][0];
-    expect(saved).toMatchObject({ edition: 'DIY-кит', shell: 'Кость', accent: 'Мята', qty: 2, total: 16800 });
+    expect(saved).toMatchObject({ edition: 'DIY-кит', shell: 'Кістка', accent: 'М’ята', qty: 2, total: 16800 });
     expect(saved.id).toMatch(/^[0-9a-f-]{36}$/);
     expect(saved).not.toHaveProperty('price');
   });

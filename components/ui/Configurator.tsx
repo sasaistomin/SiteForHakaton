@@ -46,7 +46,7 @@ export function Configurator() {
       setErrors(body.errors ?? {});
       setFormError(body.error);
     } catch {
-      setFormError('Не удалось отправить заказ. Проверьте интернет и попробуйте ещё раз.');
+      setFormError('Не вдалося надіслати замовлення. Перевірте інтернет і спробуйте ще раз.');
     }
     setStatus('idle');
   }
@@ -62,25 +62,25 @@ export function Configurator() {
         </div>
         <div className="pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between">
           <div>
-            <p className="label text-ink-soft">Конфигурация</p>
+            <p className="label text-ink-soft">Конфігурація</p>
             <p className="mt-1 font-display text-lg">
               {shell.name} · {accent.name}
             </p>
           </div>
-          <p className="label text-ink-soft">Тяните, чтобы повернуть</p>
+          <p className="label text-ink-soft">Тягніть, щоб повернути</p>
         </div>
       </div>
 
       {/* Карточка */}
       <div>
         <p className="label text-amber-deep">
-          {PRODUCT.name} {PRODUCT.version} · предзаказ
+          {PRODUCT.name} {PRODUCT.version} · передзамовлення
         </p>
-        <h1 className="mt-3 font-display text-4xl leading-tight font-semibold md:text-5xl">Соберите свой FlipTap</h1>
+        <h1 className="mt-3 font-display text-4xl leading-tight font-semibold md:text-5xl">Зберіть свій FlipTap</h1>
         <p className="mt-4 text-ink-soft">{PRODUCT.description}</p>
 
         <fieldset className="mt-10">
-          <legend className="label text-ink-soft">Комплектация</legend>
+          <legend className="label text-ink-soft">Комплектація</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {EDITIONS.map((ed) => {
               const active = ed.id === edition.id;
@@ -105,18 +105,18 @@ export function Configurator() {
           </div>
         </fieldset>
 
-        <Swatches label="Корпус и створки" items={SHELLS} value={shell} onChange={setShell} />
-        <Swatches label="Колпачки кнопок" items={ACCENTS} value={accent} onChange={setAccent} />
+        <Swatches label="Корпус і стулки" items={SHELLS} value={shell} onChange={setShell} />
+        <Swatches label="Ковпачки кнопок" items={ACCENTS} value={accent} onChange={setAccent} />
 
         <div className="mt-8 flex items-center justify-between rounded-2xl border border-ink/15 p-4">
-          <span className="label text-ink-soft">Количество</span>
+          <span className="label text-ink-soft">Кількість</span>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setQty((q) => Math.max(1, q - 1))}
               disabled={qty <= 1}
               className="grid size-9 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
-              aria-label="Уменьшить"
+              aria-label="Зменшити"
             >
               <MinusIcon size={16} />
             </button>
@@ -128,7 +128,7 @@ export function Configurator() {
               onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))}
               disabled={qty >= MAX_QTY}
               className="grid size-9 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-ink hover:text-paper disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
-              aria-label="Увеличить"
+              aria-label="Збільшити"
             >
               <PlusIcon size={16} />
             </button>
@@ -151,24 +151,24 @@ export function Configurator() {
 
         {status === 'done' ? (
           <div className="mt-8 rounded-2xl border border-amber/30 bg-surface p-6 text-ink" role="status">
-            <p className="font-display text-2xl">Заказ оформлен</p>
+            <p className="font-display text-2xl">Замовлення оформлено</p>
             <p className="mt-2 text-ink-soft">
-              {qty} × {edition.name}, {shell.name} / {accent.name}. На сумму {formatPrice(total)}. Мы свяжемся с вами для подтверждения.
+              {qty} × {edition.name}, {shell.name} / {accent.name}. На суму {formatPrice(total)}. Ми зв’яжемося з вами для підтвердження.
             </p>
             <button type="button" onClick={() => setStatus('idle')} className="label mt-6 underline underline-offset-4">
-              Оформить ещё один
+              Оформити ще одне
             </button>
           </div>
         ) : (
           <form method="post" onSubmit={onSubmit} noValidate className="mt-8 rounded-2xl border border-ink/15 p-5 md:p-6" aria-labelledby={`${formId}-t`}>
             <h2 id={`${formId}-t`} className="font-display text-xl">
-              Доставка и контакты
+              Доставка й контакти
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <Field id={`${formId}-name`} name="name" label="Имя" autoComplete="name" error={errors.name} />
+              <Field id={`${formId}-name`} name="name" label="Ім’я" autoComplete="name" error={errors.name} />
               <Field id={`${formId}-phone`} name="phone" label="Телефон" type="tel" maxLength={CONTACT_LIMITS.phone} autoComplete="tel" error={errors.phone} />
               <Field id={`${formId}-email`} name="email" label="Email" type="email" maxLength={CONTACT_LIMITS.email} autoComplete="email" error={errors.email} className="sm:col-span-2" />
-              <Field id={`${formId}-city`} name="city" label="Город" autoComplete="address-level2" error={errors.city} className="sm:col-span-2" />
+              <Field id={`${formId}-city`} name="city" label="Місто" autoComplete="address-level2" error={errors.city} className="sm:col-span-2" />
             </div>
 
             <dl className="mt-6 space-y-2 border-t border-ink/10 pt-5 text-sm">
@@ -180,12 +180,12 @@ export function Configurator() {
               </div>
               <div className="flex justify-between">
                 <dt className="text-ink-soft">
-                  Доставка {qty >= 2 && <span className="text-amber-deep">· бесплатно от 2 шт.</span>}
+                  Доставка {qty >= 2 && <span className="text-amber-deep">· безкоштовно від 2 шт.</span>}
                 </dt>
                 <dd className="font-mono">{shipping ? formatPrice(shipping) : '0 ₴'}</dd>
               </div>
               <div className="flex items-baseline justify-between pt-2">
-                <dt className="font-medium">Итого</dt>
+                <dt className="font-medium">Разом</dt>
                 <dd className="font-display text-2xl tabular-nums">{formatPrice(total)}</dd>
               </div>
             </dl>
@@ -204,9 +204,9 @@ export function Configurator() {
               disabled={status === 'sending'}
               className="mt-6 w-full rounded-full bg-amber py-4 font-medium text-black transition-colors hover:bg-amber-deep disabled:opacity-60"
             >
-              {status === 'sending' ? 'Отправляем…' : `Оформить предзаказ · ${formatPrice(total)}`}
+              {status === 'sending' ? 'Надсилаємо…' : `Оформити передзамовлення · ${formatPrice(total)}`}
             </button>
-            <p className="mt-3 text-center text-xs text-ink-soft">Оплата после подтверждения. Отправка партиями раз в 2 недели.</p>
+            <p className="mt-3 text-center text-xs text-ink-soft">Оплата після підтвердження. Відправлення партіями раз на 2 тижні.</p>
           </form>
         )}
       </div>

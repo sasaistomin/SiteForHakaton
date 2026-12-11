@@ -11,25 +11,25 @@ export default function HomePage() {
       <section className="border-t border-ink/10 bg-surface">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
           <div>
-            <p className="label text-amber">Что внутри</p>
+            <p className="label text-amber">Що всередині</p>
             <h2 className="mt-4 font-display text-4xl leading-tight font-semibold md:text-5xl">
-              157 деталей. Ни одного секрета.
+              157 деталей. Жодного секрету.
             </h2>
             <p className="mt-6 max-w-md text-ink-soft">
-              Разберите {PRODUCT.name} прямо в браузере: каждый узел отъезжает от корпуса, а рядом написано, что это и зачем.
+              Розберіть {PRODUCT.name} просто в браузері: кожен вузол від’їжджає від корпусу, а поруч написано, що це і навіщо.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
                 href="/about"
                 className="inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 font-medium text-black transition-colors hover:bg-ink"
               >
-                Смотреть взрыв-схему
+                Дивитися вибух-схему
               </Link>
               <Link
                 href="/buy"
                 className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 transition-colors hover:border-ink"
               >
-                Купить · {PRODUCT.price.toLocaleString('ru-RU')} ₴
+                Купити · {PRODUCT.price.toLocaleString('uk-UA')} ₴
               </Link>
             </div>
           </div>

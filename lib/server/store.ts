@@ -39,7 +39,7 @@ const shared = globalThis as typeof globalThis & {
 };
 
 async function readLocal(): Promise<Record<string, Order>> {
-  if (process.env.VERCEL) throw new Error('Не подключено хранилище: добавьте Upstash Redis в проект Vercel');
+  if (process.env.VERCEL) throw new Error('Не підключено сховище: додайте Upstash Redis у проєкт Vercel');
   try {
     return JSON.parse(await readFile(FILE, 'utf8'));
   } catch (e) {

@@ -17,22 +17,22 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'FlipTap: открытая игровая платформа', template: '%s · FlipTap' },
+  title: { default: 'FlipTap: відкрита ігрова платформа', template: '%s · FlipTap' },
   openGraph: {
     type: 'website',
     siteName: 'FlipTap',
-    locale: 'ru_RU',
-    title: 'FlipTap: открытая игровая платформа',
-    description: 'Шесть люков: жми на зелёный, не трогай красный. Открытое железо на Arduino.',
+    locale: 'uk_UA',
+    title: 'FlipTap: відкрита ігрова платформа',
+    description: 'Шість люків: тисни на зелений, не чіпай червоний. Відкрите залізо на Arduino.',
   },
-  description: 'Шесть люков на сервоприводах, RGB-подсветка и Arduino внутри. Открытое железо: STEP, прошивка, схемы.',
+  description: 'Шість люків на сервоприводах, RGB-підсвітка й Arduino всередині. Відкрите залізо: STEP, прошивка, схеми.',
 };
 
 export const viewport: Viewport = { themeColor: '#09090a' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${unbounded.variable} ${onest.variable} ${jetbrains.variable}`}>
+    <html lang="uk" className={`${unbounded.variable} ${onest.variable} ${jetbrains.variable}`}>
       <body>
         <SmoothScroll>
           <Header />
